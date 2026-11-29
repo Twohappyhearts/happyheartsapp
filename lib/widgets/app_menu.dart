@@ -228,7 +228,7 @@ class _DrawerHeader extends StatelessWidget {
                         color: AppTheme.textDark,
                       ),
                     ),
-                    if (p?.username.isNotEmpty ?? false)
+                    if (p?.username?.isNotEmpty ?? false)
                       Text(
                         '@${p!.username}',
                         style: const TextStyle(fontSize: 12, color: AppTheme.textMedium),

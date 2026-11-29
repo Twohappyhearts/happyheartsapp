@@ -190,7 +190,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get fieldUsernameHelper =>
-      'از نام کاربری‌ای که تیم پژوهش به شما داده استفاده کنید. این نام پرسشنامه‌های شما را به حسابتان وصل می‌کند و بعداً قابل تغییر نیست.';
+      'از نام کاربری‌ای که تیم پژوهش به شما داده استفاده کنید. این نام پرسشنامه‌های شما را به حسابتان وصل می‌کند.';
 
   @override
   String get validationUsernameRequired => 'لطفاً نام کاربری را وارد کنید';
@@ -1038,6 +1038,17 @@ class AppLocalizationsFa extends AppLocalizations {
       'نام شما ذخیره نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.';
 
   @override
+  String get profileErrorSavePhone =>
+      'شماره تلفن شما ذخیره نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.';
+
+  @override
+  String get profileEditTitle => 'ویرایش نمایه';
+
+  @override
+  String get profileErrorSaveUsername =>
+      'نام کاربری شما ذخیره نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.';
+
+  @override
   String get contentErrorLessons =>
       'درس‌ها بارگیری نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.';
 
@@ -1092,4 +1103,56 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get msgLangEdit => 'ویرایش پیام';
+
+  @override
+  String get chatConversations => 'گفتگوها';
+
+  @override
+  String get chatYourConversations => 'گفتگوهای شما';
+
+  @override
+  String get chatNewConversation => 'گفتگوی جدید';
+
+  @override
+  String get chatNew => 'جدید';
+
+  @override
+  String get chatBackToConversation => 'بازگشت به گفتگو';
+
+  @override
+  String get chatNoConversations =>
+      'هنوز گفتگویی ندارید. برای پیام دادن به تیم پژوهش، یک گفتگو شروع کنید.';
+
+  @override
+  String get chatListError => 'بارگیری گفتگوهای شما ممکن نشد.';
+
+  @override
+  String get chatRename => 'تغییر نام';
+
+  @override
+  String get chatRenameTitle => 'تغییر نام گفتگو';
+
+  @override
+  String get chatRenameHint => 'نام گفتگو';
+
+  @override
+  String get chatDeleteConversation => 'حذف گفتگو';
+
+  @override
+  String get chatDeleteConversationBody =>
+      'از فهرست شما حذف می‌شود. تیم پژوهش همچنان می‌تواند آن را ببیند.';
+
+  @override
+  String get chatConversationFailed =>
+      'به‌روزرسانی گفتگو ممکن نشد. لطفاً دوباره تلاش کنید.';
+
+  @override
+  String get chatConversationDeleted => 'این گفتگو حذف شده است.';
+
+  @override
+  String get chatDeleteTooLate =>
+      'پیام‌ها فقط تا ۵ دقیقه پس از ارسال قابل حذف هستند.';
+
+  @override
+  String get chatEditLimit => 'هر پیام را حداکثر ۱۰ بار می‌توان ویرایش کرد.';
 }

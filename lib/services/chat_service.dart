@@ -26,6 +26,9 @@ class ChatMessage {
   /// Who deleted it: 'user' (the patient) or 'team'.
   final String? deletedByRole;
 
+  /// Times the sender edited it (at most [ChatService.maxEdits]).
+  final int editCount;
+
   const ChatMessage({
     required this.id,
     required this.senderId,
@@ -36,6 +39,7 @@ class ChatMessage {
     this.editedAt,
     this.deletedAt,
     this.deletedByRole,
+    this.editCount = 0,
   });
 
   bool get isUserMessage => senderRole == 'user';
@@ -53,6 +57,7 @@ class ChatMessage {
         editedAt: editedAt,
         deletedAt: deletedAt,
         deletedByRole: deletedByRole,
+        editCount: editCount,
       );
 
   factory ChatMessage.fromJson(Map<String, dynamic> json) {
@@ -71,6 +76,41 @@ class ChatMessage {
       editedAt: time('edited_at'),
       deletedAt: time('deleted_at'),
       deletedByRole: json['deleted_by_role'] as String?,
+      editCount: (json['edit_count'] as num?)?.toInt() ?? 0,
+    );
+  }
+}
+
+/// One of the patient's conversations with the research team (by topic).
+class CareConversation {
+  final String id;
+
+  /// Its name, else the start of its first message; '' while it has none.
+  final String title;
+
+  /// The patient or the team named it (otherwise [title] follows the first message).
+  final bool customTitle;
+  final DateTime createdAt;
+  final DateTime? lastMessageAt;
+
+  const CareConversation({
+    required this.id,
+    required this.title,
+    required this.customTitle,
+    required this.createdAt,
+    this.lastMessageAt,
+  });
+
+  DateTime get activityAt => lastMessageAt ?? createdAt;
+
+  factory CareConversation.fromJson(Map<String, dynamic> json) {
+    final last = json['last_message_at'];
+    return CareConversation(
+      id: json['id'] as String,
+      title: ((json['title'] as String?) ?? '').trim(),
+      customTitle: json['custom_title'] == true,
+      createdAt: DateTime.parse(json['created_at'] as String).toLocal(),
+      lastMessageAt: last is String ? DateTime.parse(last).toLocal() : null,
     );
   }
 }
@@ -100,7 +140,8 @@ class ChatPage {
   const ChatPage(this.messages, this.hasMore);
 }
 
-/// Data access for the patient's single shared "Research Team" conversation.
+/// Data access for the patient's conversations with the research team ("Care Team" chat).
+/// A patient may have several (by topic); the whole research team sees and answers all of them.
 class ChatService {
   ChatService._();
   static final ChatService instance = ChatService._();
@@ -108,32 +149,79 @@ class ChatService {
   static const int pageSize = 30;
   static const String _columns =
       'id, sender_id, sender_role, content, created_at, '
-      'edited_at, deleted_at, deleted_by_role';
+      'edited_at, deleted_at, deleted_by_role, edit_count';
 
   /// The sender may edit a message for this long (the database checks again).
   static const Duration editWindow = Duration(minutes: 15);
 
+  /// ...at most this many times.
+  static const int maxEdits = 10;
+
+  /// The patient may delete (recall) their own message for this long.
+  static const Duration deleteWindow = Duration(minutes: 5);
+
   SupabaseClient get _client => Supabase.instance.client;
 
-  /// Idempotent: repeated/concurrent calls resolve to the same conversation id.
-  Future<String> getOrCreateConversationId() async {
+  // ---- Conversations ----------------------------------------------------------
+
+  /// The patient's conversations, most recent first.
+  Future<List<CareConversation>> listConversations() async {
     try {
-      final res = await _client.rpc('get_or_create_my_conversation');
-      final row = res is List ? (res.isEmpty ? null : res.first) : res;
-      if (row is Map && row['id'] != null) return row['id'] as String;
-      throw ChatException(appL10n.chatErrorOpen);
+      final rows = await _client.rpc('list_my_conversations');
+      return (rows as List? ?? const [])
+          .map((r) => CareConversation.fromJson(Map<String, dynamic>.from(r as Map)))
+          .toList();
     } on PostgrestException catch (e) {
-      debugPrint('ChatService.getOrCreateConversationId failed: $e');
-      if (e.code == '42501') {
-        throw ChatException(appL10n.chatErrorWrongAccount);
-      }
-      throw ChatException(appL10n.chatErrorOpen);
-    } on ChatException {
-      rethrow;
-    } catch (_) {
+      debugPrint('ChatService.listConversations failed: $e');
+      throw ChatException(appL10n.chatListError);
+    } catch (e) {
+      debugPrint('ChatService.listConversations failed: $e');
       throw ChatException(appL10n.errorServerUnreachable);
     }
   }
+
+  /// A new conversation; its title follows its first message until renamed.
+  Future<String> createConversation() async {
+    try {
+      final res = await _client.rpc('create_my_conversation');
+      return _row(res)['id'] as String;
+    } on PostgrestException catch (e) {
+      debugPrint('ChatService.createConversation failed: $e');
+      if (e.code == '42501') throw ChatException(appL10n.chatErrorWrongAccount);
+      throw ChatException(appL10n.chatErrorNotSent);
+    } catch (e) {
+      debugPrint('ChatService.createConversation failed: $e');
+      throw ChatException(appL10n.chatErrorNotSent);
+    }
+  }
+
+  /// Renames a conversation; an empty [title] goes back to the default.
+  Future<void> renameConversation(String conversationId, String title) async {
+    try {
+      await _client.rpc(
+        'rename_conversation',
+        params: {'p_conversation_id': conversationId, 'p_title': title.trim()},
+      );
+    } catch (e) {
+      debugPrint('ChatService.renameConversation failed: $e');
+      throw ChatException(appL10n.chatConversationFailed);
+    }
+  }
+
+  /// Removes a conversation from the patient's list; the research team still sees it.
+  Future<void> deleteConversation(String conversationId) async {
+    try {
+      await _client.rpc(
+        'delete_my_conversation',
+        params: {'p_conversation_id': conversationId},
+      );
+    } catch (e) {
+      debugPrint('ChatService.deleteConversation failed: $e');
+      throw ChatException(appL10n.chatConversationFailed);
+    }
+  }
+
+  // ---- Messages -----------------------------------------------------------------
 
   /// Newest-first keyset pagination. [before] is the created_at of the oldest
   /// message already loaded; ties are impossible to skip because the cursor is
@@ -253,6 +341,7 @@ class ChatService {
     } on PostgrestException catch (e) {
       debugPrint('ChatService.edit failed: $e');
       if (e.code == 'HC001') throw ChatException(appL10n.chatEditTooLate);
+      if (e.code == 'HC006') throw ChatException(appL10n.chatEditLimit);
       if (e.code == '23514') throw ChatException(appL10n.chatErrorLength);
       throw ChatException(appL10n.chatEditFailed);
     } catch (e) {
@@ -261,8 +350,9 @@ class ChatService {
     }
   }
 
-  /// Deletes your own message: it stays in the conversation as a placeholder,
-  /// and its text is kept in the history for the research team.
+  /// Deletes (recalls) your own message within [deleteWindow]: it stays in the
+  /// conversation as a placeholder, and its text is kept in the history for the
+  /// research team.
   Future<ChatMessage> delete(String messageId) async {
     try {
       final res = await _client.rpc(
@@ -270,6 +360,10 @@ class ChatService {
         params: {'p_message_id': messageId},
       );
       return ChatMessage.fromJson(_row(res));
+    } on PostgrestException catch (e) {
+      debugPrint('ChatService.delete failed: $e');
+      if (e.code == 'HC005') throw ChatException(appL10n.chatDeleteTooLate);
+      throw ChatException(appL10n.chatDeleteFailed);
     } catch (e) {
       debugPrint('ChatService.delete failed: $e');
       throw ChatException(appL10n.chatDeleteFailed);
@@ -286,6 +380,7 @@ class ChatService {
     debugPrint('ChatService.send failed: $e');
     if (e.code == '42501') return appL10n.chatErrorNoPermission;
     if (e.code == '23514') return appL10n.chatErrorLength;
+    if (e.code == 'HC007') return appL10n.chatConversationDeleted;
     return appL10n.chatErrorNotSent;
   }
 

@@ -71,4 +71,23 @@ class CurrentProfile extends ChangeNotifier {
     _profile = p;
     notifyListeners();
   }
+
+  Future<void> updateUsername(String username) async {
+    final auth = AuthService.instance;
+    final gen = auth.generation;
+    final p = await ProfileService.instance.updateUsername(username);
+    if (auth.generation != gen) return;
+    _profile = p;
+    notifyListeners();
+  }
+
+  /// Change or remove (empty) the phone number.
+  Future<void> updatePhone(String phone) async {
+    final auth = AuthService.instance;
+    final gen = auth.generation;
+    final p = await ProfileService.instance.updatePhone(phone);
+    if (auth.generation != gen) return;
+    _profile = p;
+    notifyListeners();
+  }
 }

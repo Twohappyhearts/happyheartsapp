@@ -190,7 +190,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fieldUsernameHelper =>
-      'Use the username your study team gave you. It links your surveys to your account and can’t be changed later.';
+      'Use the username your study team gave you. It links your surveys to your account.';
 
   @override
   String get validationUsernameRequired => 'Please enter your username';
@@ -1041,6 +1041,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save your name. Check your connection and try again.';
 
   @override
+  String get profileErrorSavePhone =>
+      'Could not save your phone number. Check your connection and try again.';
+
+  @override
+  String get profileEditTitle => 'Edit profile';
+
+  @override
+  String get profileErrorSaveUsername =>
+      'Could not save your username. Check your connection and try again.';
+
+  @override
   String get contentErrorLessons =>
       'Could not load lessons. Check your connection and try again.';
 
@@ -1095,4 +1106,56 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get msgLangEdit => 'Edit message';
+
+  @override
+  String get chatConversations => 'Conversations';
+
+  @override
+  String get chatYourConversations => 'Your conversations';
+
+  @override
+  String get chatNewConversation => 'New conversation';
+
+  @override
+  String get chatNew => 'New';
+
+  @override
+  String get chatBackToConversation => 'Back to the conversation';
+
+  @override
+  String get chatNoConversations =>
+      'No conversations yet. Start one to message the research team.';
+
+  @override
+  String get chatListError => 'Could not load your conversations.';
+
+  @override
+  String get chatRename => 'Rename';
+
+  @override
+  String get chatRenameTitle => 'Rename conversation';
+
+  @override
+  String get chatRenameHint => 'Conversation name';
+
+  @override
+  String get chatDeleteConversation => 'Delete conversation';
+
+  @override
+  String get chatDeleteConversationBody =>
+      'It will be removed from your list. The research team can still see it.';
+
+  @override
+  String get chatConversationFailed =>
+      'Could not update the conversation. Please try again.';
+
+  @override
+  String get chatConversationDeleted => 'This conversation was deleted.';
+
+  @override
+  String get chatDeleteTooLate =>
+      'Messages can only be deleted within 5 minutes.';
+
+  @override
+  String get chatEditLimit => 'A message can be edited up to 10 times.';
 }

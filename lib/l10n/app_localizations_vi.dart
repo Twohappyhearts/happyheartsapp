@@ -193,7 +193,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get fieldUsernameHelper =>
-      'Hãy dùng tên người dùng mà nhóm nghiên cứu đã cấp. Tên này liên kết các khảo sát với tài khoản của bạn và không thể đổi sau này.';
+      'Hãy dùng tên người dùng mà nhóm nghiên cứu đã cấp. Tên này liên kết các khảo sát với tài khoản của bạn.';
 
   @override
   String get validationUsernameRequired => 'Vui lòng nhập tên người dùng';
@@ -1043,6 +1043,17 @@ class AppLocalizationsVi extends AppLocalizations {
       'Không lưu được tên. Hãy kiểm tra kết nối mạng và thử lại.';
 
   @override
+  String get profileErrorSavePhone =>
+      'Không lưu được số điện thoại. Hãy kiểm tra kết nối mạng và thử lại.';
+
+  @override
+  String get profileEditTitle => 'Sửa hồ sơ';
+
+  @override
+  String get profileErrorSaveUsername =>
+      'Không lưu được tên người dùng. Hãy kiểm tra kết nối mạng và thử lại.';
+
+  @override
   String get contentErrorLessons =>
       'Không tải được bài học. Hãy kiểm tra kết nối mạng và thử lại.';
 
@@ -1097,4 +1108,55 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get msgLangEdit => 'Sửa tin nhắn';
+
+  @override
+  String get chatConversations => 'Cuộc trò chuyện';
+
+  @override
+  String get chatYourConversations => 'Các cuộc trò chuyện của bạn';
+
+  @override
+  String get chatNewConversation => 'Cuộc trò chuyện mới';
+
+  @override
+  String get chatNew => 'Mới';
+
+  @override
+  String get chatBackToConversation => 'Quay lại cuộc trò chuyện';
+
+  @override
+  String get chatNoConversations =>
+      'Chưa có cuộc trò chuyện nào. Hãy bắt đầu một cuộc trò chuyện để nhắn tin cho nhóm nghiên cứu.';
+
+  @override
+  String get chatListError => 'Không thể tải các cuộc trò chuyện của bạn.';
+
+  @override
+  String get chatRename => 'Đổi tên';
+
+  @override
+  String get chatRenameTitle => 'Đổi tên cuộc trò chuyện';
+
+  @override
+  String get chatRenameHint => 'Tên cuộc trò chuyện';
+
+  @override
+  String get chatDeleteConversation => 'Xóa cuộc trò chuyện';
+
+  @override
+  String get chatDeleteConversationBody =>
+      'Cuộc trò chuyện sẽ bị xóa khỏi danh sách của bạn. Nhóm nghiên cứu vẫn có thể xem.';
+
+  @override
+  String get chatConversationFailed =>
+      'Không thể cập nhật cuộc trò chuyện. Vui lòng thử lại.';
+
+  @override
+  String get chatConversationDeleted => 'Cuộc trò chuyện này đã bị xóa.';
+
+  @override
+  String get chatDeleteTooLate => 'Chỉ có thể xóa tin nhắn trong vòng 5 phút.';
+
+  @override
+  String get chatEditLimit => 'Mỗi tin nhắn chỉ có thể sửa tối đa 10 lần.';
 }

@@ -192,7 +192,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fieldUsernameHelper =>
-      'Use el nombre de usuario que le dio el equipo del estudio. Conecta sus encuestas con su cuenta y no se puede cambiar después.';
+      'Use el nombre de usuario que le dio el equipo del estudio. Conecta sus encuestas con su cuenta.';
 
   @override
   String get validationUsernameRequired => 'Escriba su nombre de usuario';
@@ -1052,6 +1052,17 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudo guardar su nombre. Revise su conexión e inténtelo de nuevo.';
 
   @override
+  String get profileErrorSavePhone =>
+      'No se pudo guardar su número de teléfono. Revise su conexión e inténtelo de nuevo.';
+
+  @override
+  String get profileEditTitle => 'Editar perfil';
+
+  @override
+  String get profileErrorSaveUsername =>
+      'No se pudo guardar su nombre de usuario. Revise su conexión e inténtelo de nuevo.';
+
+  @override
   String get contentErrorLessons =>
       'No se pudieron cargar las lecciones. Revise su conexión e inténtelo de nuevo.';
 
@@ -1106,4 +1117,56 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get msgLangEdit => 'Editar mensaje';
+
+  @override
+  String get chatConversations => 'Conversaciones';
+
+  @override
+  String get chatYourConversations => 'Sus conversaciones';
+
+  @override
+  String get chatNewConversation => 'Nueva conversación';
+
+  @override
+  String get chatNew => 'Nueva';
+
+  @override
+  String get chatBackToConversation => 'Volver a la conversación';
+
+  @override
+  String get chatNoConversations =>
+      'Aún no tiene conversaciones. Inicie una para escribir al equipo de investigación.';
+
+  @override
+  String get chatListError => 'No se pudieron cargar sus conversaciones.';
+
+  @override
+  String get chatRename => 'Cambiar nombre';
+
+  @override
+  String get chatRenameTitle => 'Cambiar nombre de la conversación';
+
+  @override
+  String get chatRenameHint => 'Nombre de la conversación';
+
+  @override
+  String get chatDeleteConversation => 'Eliminar conversación';
+
+  @override
+  String get chatDeleteConversationBody =>
+      'Se quitará de su lista. El equipo de investigación todavía podrá verla.';
+
+  @override
+  String get chatConversationFailed =>
+      'No se pudo actualizar la conversación. Intente de nuevo.';
+
+  @override
+  String get chatConversationDeleted => 'Esta conversación fue eliminada.';
+
+  @override
+  String get chatDeleteTooLate =>
+      'Los mensajes solo se pueden eliminar durante 5 minutos.';
+
+  @override
+  String get chatEditLimit => 'Un mensaje se puede editar hasta 10 veces.';
 }

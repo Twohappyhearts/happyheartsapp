@@ -264,7 +264,7 @@
   "@fieldUsernameHint": {
     "description": ""
   },
-  "fieldUsernameHelper": "Use the username your study team gave you. It links your surveys to your account and can’t be changed later.",
+  "fieldUsernameHelper": "Use the username your study team gave you. It links your surveys to your account.",
   "@fieldUsernameHelper": {
     "description": ""
   },
@@ -1379,6 +1379,18 @@
   "@profileErrorSaveName": {
     "description": ""
   },
+  "profileErrorSavePhone": "Could not save your phone number. Check your connection and try again.",
+  "@profileErrorSavePhone": {
+    "description": ""
+  },
+  "profileEditTitle": "Edit profile",
+  "@profileEditTitle": {
+    "description": ""
+  },
+  "profileErrorSaveUsername": "Could not save your username. Check your connection and try again.",
+  "@profileErrorSaveUsername": {
+    "description": ""
+  },
   "contentErrorLessons": "Could not load lessons. Check your connection and try again.",
   "@contentErrorLessons": {
     "description": ""
@@ -1463,6 +1475,70 @@
   },
   "msgLangEdit": "Edit message",
   "@msgLangEdit": {
+    "description": ""
+  },
+  "chatConversations": "Conversations",
+  "@chatConversations": {
+    "description": ""
+  },
+  "chatYourConversations": "Your conversations",
+  "@chatYourConversations": {
+    "description": ""
+  },
+  "chatNewConversation": "New conversation",
+  "@chatNewConversation": {
+    "description": ""
+  },
+  "chatNew": "New",
+  "@chatNew": {
+    "description": ""
+  },
+  "chatBackToConversation": "Back to the conversation",
+  "@chatBackToConversation": {
+    "description": ""
+  },
+  "chatNoConversations": "No conversations yet. Start one to message the research team.",
+  "@chatNoConversations": {
+    "description": ""
+  },
+  "chatListError": "Could not load your conversations.",
+  "@chatListError": {
+    "description": ""
+  },
+  "chatRename": "Rename",
+  "@chatRename": {
+    "description": ""
+  },
+  "chatRenameTitle": "Rename conversation",
+  "@chatRenameTitle": {
+    "description": ""
+  },
+  "chatRenameHint": "Conversation name",
+  "@chatRenameHint": {
+    "description": ""
+  },
+  "chatDeleteConversation": "Delete conversation",
+  "@chatDeleteConversation": {
+    "description": ""
+  },
+  "chatDeleteConversationBody": "It will be removed from your list. The research team can still see it.",
+  "@chatDeleteConversationBody": {
+    "description": ""
+  },
+  "chatConversationFailed": "Could not update the conversation. Please try again.",
+  "@chatConversationFailed": {
+    "description": ""
+  },
+  "chatConversationDeleted": "This conversation was deleted.",
+  "@chatConversationDeleted": {
+    "description": ""
+  },
+  "chatDeleteTooLate": "Messages can only be deleted within 5 minutes.",
+  "@chatDeleteTooLate": {
+    "description": ""
+  },
+  "chatEditLimit": "A message can be edited up to 10 times.",
+  "@chatEditLimit": {
     "description": ""
   }
 }

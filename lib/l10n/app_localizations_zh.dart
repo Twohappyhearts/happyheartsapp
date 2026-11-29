@@ -186,7 +186,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fieldUsernameHint => '研究团队给您的用户名';
 
   @override
-  String get fieldUsernameHelper => '请使用研究团队给您的用户名。它会把您的问卷和账户关联起来，之后无法更改。';
+  String get fieldUsernameHelper => '请使用研究团队给您的用户名。它会把您的问卷和账户关联起来。';
 
   @override
   String get validationUsernameRequired => '请输入用户名';
@@ -984,6 +984,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileErrorSaveName => '无法保存您的姓名。请检查网络连接后再试一次。';
 
   @override
+  String get profileErrorSavePhone => '无法保存您的手机号码。请检查网络连接后再试一次。';
+
+  @override
+  String get profileEditTitle => '编辑个人资料';
+
+  @override
+  String get profileErrorSaveUsername => '无法保存您的用户名。请检查网络连接后再试一次。';
+
+  @override
   String get contentErrorLessons => '无法加载课程。请检查网络连接后再试一次。';
 
   @override
@@ -1036,6 +1045,54 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get msgLangEdit => '修改消息';
+
+  @override
+  String get chatConversations => '对话列表';
+
+  @override
+  String get chatYourConversations => '我的对话';
+
+  @override
+  String get chatNewConversation => '新对话';
+
+  @override
+  String get chatNew => '新建';
+
+  @override
+  String get chatBackToConversation => '返回对话';
+
+  @override
+  String get chatNoConversations => '还没有对话。开始一个对话，给研究团队发消息。';
+
+  @override
+  String get chatListError => '无法加载对话列表。';
+
+  @override
+  String get chatRename => '重命名';
+
+  @override
+  String get chatRenameTitle => '重命名对话';
+
+  @override
+  String get chatRenameHint => '对话名称';
+
+  @override
+  String get chatDeleteConversation => '删除对话';
+
+  @override
+  String get chatDeleteConversationBody => '对话将从您的列表中移除，研究团队仍然可以看到。';
+
+  @override
+  String get chatConversationFailed => '无法更新对话，请重试。';
+
+  @override
+  String get chatConversationDeleted => '此对话已删除。';
+
+  @override
+  String get chatDeleteTooLate => '消息只能在发送后 5 分钟内删除。';
+
+  @override
+  String get chatEditLimit => '每条消息最多可编辑 10 次。';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -1220,7 +1277,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get fieldUsernameHint => '研究團隊給您的使用者名稱';
 
   @override
-  String get fieldUsernameHelper => '請使用研究團隊給您的使用者名稱。它會把您的問卷和帳戶連結起來，之後無法更改。';
+  String get fieldUsernameHelper => '請使用研究團隊給您的使用者名稱。它會把您的問卷和帳戶連結起來。';
 
   @override
   String get validationUsernameRequired => '請輸入使用者名稱';
@@ -2018,6 +2075,15 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get profileErrorSaveName => '無法儲存您的姓名。請檢查網路連線後再試一次。';
 
   @override
+  String get profileErrorSavePhone => '無法儲存您的手機號碼。請檢查網路連線後再試一次。';
+
+  @override
+  String get profileEditTitle => '編輯個人資料';
+
+  @override
+  String get profileErrorSaveUsername => '無法儲存您的使用者名稱。請檢查網路連線後再試一次。';
+
+  @override
   String get contentErrorLessons => '無法載入課程。請檢查網路連線後再試一次。';
 
   @override
@@ -2070,4 +2136,52 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get msgLangEdit => '修改訊息';
+
+  @override
+  String get chatConversations => '對話列表';
+
+  @override
+  String get chatYourConversations => '我的對話';
+
+  @override
+  String get chatNewConversation => '新對話';
+
+  @override
+  String get chatNew => '新增';
+
+  @override
+  String get chatBackToConversation => '返回對話';
+
+  @override
+  String get chatNoConversations => '還沒有對話。開始一個對話，傳訊息給研究團隊。';
+
+  @override
+  String get chatListError => '無法載入對話列表。';
+
+  @override
+  String get chatRename => '重新命名';
+
+  @override
+  String get chatRenameTitle => '重新命名對話';
+
+  @override
+  String get chatRenameHint => '對話名稱';
+
+  @override
+  String get chatDeleteConversation => '刪除對話';
+
+  @override
+  String get chatDeleteConversationBody => '對話將從您的列表中移除，研究團隊仍然可以看到。';
+
+  @override
+  String get chatConversationFailed => '無法更新對話，請重試。';
+
+  @override
+  String get chatConversationDeleted => '此對話已刪除。';
+
+  @override
+  String get chatDeleteTooLate => '訊息只能在傳送後 5 分鐘內刪除。';
+
+  @override
+  String get chatEditLimit => '每則訊息最多可編輯 10 次。';
 }

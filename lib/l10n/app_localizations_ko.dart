@@ -188,7 +188,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get fieldUsernameHelper =>
-      '연구팀에서 받은 사용자 이름을 사용하세요. 설문과 계정을 연결하는 데 쓰이며 나중에 바꿀 수 없습니다.';
+      '연구팀에서 받은 사용자 이름을 사용하세요. 설문과 계정을 연결하는 데 쓰입니다.';
 
   @override
   String get validationUsernameRequired => '사용자 이름을 입력해 주세요';
@@ -993,6 +993,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get profileErrorSaveName => '이름을 저장할 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
 
   @override
+  String get profileErrorSavePhone =>
+      '전화번호를 저장할 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+
+  @override
+  String get profileEditTitle => '프로필 수정';
+
+  @override
+  String get profileErrorSaveUsername =>
+      '사용자 이름을 저장할 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+
+  @override
   String get contentErrorLessons => '강의를 불러올 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
 
   @override
@@ -1046,4 +1057,52 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get msgLangEdit => '메시지 수정';
+
+  @override
+  String get chatConversations => '대화 목록';
+
+  @override
+  String get chatYourConversations => '내 대화';
+
+  @override
+  String get chatNewConversation => '새 대화';
+
+  @override
+  String get chatNew => '새로 만들기';
+
+  @override
+  String get chatBackToConversation => '대화로 돌아가기';
+
+  @override
+  String get chatNoConversations => '아직 대화가 없습니다. 대화를 시작해 연구팀에 메시지를 보내세요.';
+
+  @override
+  String get chatListError => '대화 목록을 불러오지 못했습니다.';
+
+  @override
+  String get chatRename => '이름 변경';
+
+  @override
+  String get chatRenameTitle => '대화 이름 변경';
+
+  @override
+  String get chatRenameHint => '대화 이름';
+
+  @override
+  String get chatDeleteConversation => '대화 삭제';
+
+  @override
+  String get chatDeleteConversationBody => '내 목록에서 삭제됩니다. 연구팀은 계속 볼 수 있습니다.';
+
+  @override
+  String get chatConversationFailed => '대화를 업데이트하지 못했습니다. 다시 시도해 주세요.';
+
+  @override
+  String get chatConversationDeleted => '삭제된 대화입니다.';
+
+  @override
+  String get chatDeleteTooLate => '메시지는 보낸 후 5분 이내에만 삭제할 수 있습니다.';
+
+  @override
+  String get chatEditLimit => '메시지는 최대 10번까지 수정할 수 있습니다.';
 }

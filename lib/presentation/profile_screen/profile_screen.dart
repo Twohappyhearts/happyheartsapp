@@ -37,20 +37,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (mounted) setState(() {});
   }
 
-  Future<void> _editName(UserProfile profile) async {
-    // The dialog owns its TextEditingController and disposes it in its own
-    // dispose(). Disposing it here, right after showDialog returns, crashed the
-    // app: the dialog's closing animation still renders the TextField.
-    final newName = await showDialog<String>(
+  Future<void> _editProfile(UserProfile profile) async {
+    // The dialog owns its TextEditingControllers and disposes them in its own
+    // dispose(). Disposing them here, right after showDialog returns, crashed
+    // the app: the dialog's closing animation still renders the TextFields.
+    final result = await showDialog<_ProfileEdit>(
       context: context,
-      builder: (ctx) => _EditNameDialog(initialName: profile.fullName),
+      builder: (ctx) => _EditProfileDialog(
+        initialName: profile.fullName,
+        initialUsername: profile.username,
+        initialPhone: profile.phoneDisplay ?? '',
+      ),
     );
-    if (!mounted) return;
-    if (newName == null || newName.isEmpty || newName == profile.fullName) {
-      return;
-    }
+    if (!mounted || result == null) return;
     try {
-      await _current.updateFullName(newName);
+      if (result.name != profile.fullName) {
+        await _current.updateFullName(result.name);
+      }
+      final username = result.username;
+      if (username != null && username != profile.username) {
+        await _current.updateUsername(username);
+      }
+      final phone = result.phone;
+      if (phone != null &&
+          ProfileService.normalizePhone(phone) != (profile.phone ?? '')) {
+        await _current.updatePhone(phone);
+      }
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -177,7 +189,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       onRetry: () => _current.load(force: true),
                       onEdit: _current.profile == null
                           ? null
-                          : () => _editName(_current.profile!),
+                          : () => _editProfile(_current.profile!),
                     ),
                     const SizedBox(height: 24),
 
@@ -396,16 +408,18 @@ class _ProfileHeaderCard extends StatelessWidget {
                     color: AppTheme.textDark,
                   ),
                 ),
-                const SizedBox(height: 3),
-                Text(
-                  '@${p.username}',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    color: AppTheme.textMedium,
+                if (p.username != null) ...[
+                  const SizedBox(height: 3),
+                  Text(
+                    '@${p.username}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 13,
+                      color: AppTheme.textMedium,
+                    ),
                   ),
-                ),
+                ],
                 const SizedBox(height: 2),
                 Text(
                   p.email ?? '',
@@ -433,7 +447,7 @@ class _ProfileHeaderCard extends StatelessWidget {
           ),
           if (onEdit != null)
             IconButton(
-              tooltip: context.l10n.profileEditName,
+              tooltip: context.l10n.profileEditTitle,
               onPressed: onEdit,
               icon: const Icon(
                 Icons.edit_outlined,
@@ -825,52 +839,143 @@ class _ActionTile extends StatelessWidget {
   }
 }
 
-/// "Edit name" dialog. Pops with the trimmed name, or null when cancelled.
-class _EditNameDialog extends StatefulWidget {
-  final String initialName;
+/// What the "Edit profile" dialog returns: the trimmed name, the trimmed
+/// research ID (username) or null for accounts without one, and the trimmed
+/// phone number ('' = remove it) or null when the field was not changed.
+typedef _ProfileEdit = ({String name, String? username, String? phone});
 
-  const _EditNameDialog({required this.initialName});
+/// "Edit profile" dialog: display name, the research ID (username) for
+/// patient accounts, and the phone number (optional).
+/// Pops with a [_ProfileEdit], or null when cancelled.
+class _EditProfileDialog extends StatefulWidget {
+  final String initialName;
+  final String? initialUsername;
+  final String initialPhone;
+
+  const _EditProfileDialog({
+    required this.initialName,
+    required this.initialUsername,
+    required this.initialPhone,
+  });
 
   @override
-  State<_EditNameDialog> createState() => _EditNameDialogState();
+  State<_EditProfileDialog> createState() => _EditProfileDialogState();
 }
 
-class _EditNameDialogState extends State<_EditNameDialog> {
-  late final TextEditingController _controller = TextEditingController(
+class _EditProfileDialogState extends State<_EditProfileDialog> {
+  late final TextEditingController _name = TextEditingController(
     text: widget.initialName,
   );
+  late final TextEditingController _username = TextEditingController(
+    text: widget.initialUsername ?? '',
+  );
+  late final TextEditingController _phone = TextEditingController(
+    text: widget.initialPhone,
+  );
+  String? _nameError;
+  String? _usernameError;
+  String? _phoneError;
+
+  bool get _hasUsername => widget.initialUsername != null;
 
   @override
   void dispose() {
-    _controller.dispose();
+    _name.dispose();
+    _username.dispose();
+    _phone.dispose();
     super.dispose();
   }
 
-  void _save() => Navigator.of(context).pop(_controller.text.trim());
+  void _save() {
+    final l10n = context.l10n;
+    final name = _name.text.trim();
+    final username = _username.text.trim();
+    final phone = _phone.text.trim();
+    setState(() {
+      _nameError = name.isEmpty ? l10n.profileErrorNameEmpty : null;
+      _usernameError =
+          _hasUsername && !ProfileService.usernamePattern.hasMatch(username)
+          ? l10n.validationUsernameFormat
+          : null;
+      _phoneError = phone.isNotEmpty && !ProfileService.isValidPhone(phone)
+          ? l10n.validationPhoneInvalid
+          : null;
+    });
+    if (_nameError != null || _usernameError != null || _phoneError != null) {
+      return;
+    }
+    final _ProfileEdit result = (
+      name: name,
+      username: _hasUsername ? username : null,
+      phone: phone == widget.initialPhone.trim() ? null : phone,
+    );
+    Navigator.of(context).pop(result);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      title: Text(context.l10n.profileEditName),
-      content: TextField(
-        // Tapping anywhere outside the field closes the keyboard.
-        onTapOutside: (_) =>
-            FocusManager.instance.primaryFocus?.unfocus(),
-        controller: _controller,
-        autofocus: true,
-        textCapitalization: TextCapitalization.words,
-        textInputAction: TextInputAction.done,
-        maxLength: 100,
-        onSubmitted: (_) => _save(),
-        decoration: InputDecoration(labelText: context.l10n.fieldFullName),
+      title: Text(l10n.profileEditTitle),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              // Tapping anywhere outside the field closes the keyboard.
+              onTapOutside: (_) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
+              controller: _name,
+              autofocus: true,
+              textCapitalization: TextCapitalization.words,
+              textInputAction: TextInputAction.next,
+              maxLength: 100,
+              decoration: InputDecoration(
+                labelText: l10n.fieldFullName,
+                errorText: _nameError,
+              ),
+            ),
+            if (_hasUsername) ...[
+              const SizedBox(height: 8),
+              TextField(
+                onTapOutside: (_) =>
+                    FocusManager.instance.primaryFocus?.unfocus(),
+                controller: _username,
+                autocorrect: false,
+                enableSuggestions: false,
+                textInputAction: TextInputAction.next,
+                maxLength: 20,
+                decoration: InputDecoration(
+                  labelText: l10n.fieldUsername,
+                  errorText: _usernameError,
+                ),
+              ),
+            ],
+            const SizedBox(height: 8),
+            TextField(
+              onTapOutside: (_) =>
+                  FocusManager.instance.primaryFocus?.unfocus(),
+              controller: _phone,
+              keyboardType: TextInputType.phone,
+              autofillHints: const [AutofillHints.telephoneNumber],
+              textInputAction: TextInputAction.done,
+              onSubmitted: (_) => _save(),
+              decoration: InputDecoration(
+                labelText: l10n.fieldPhone,
+                hintText: l10n.fieldPhoneHint,
+                errorText: _phoneError,
+              ),
+            ),
+          ],
+        ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
-          child: Text(context.l10n.cancel),
+          child: Text(l10n.cancel),
         ),
-        ElevatedButton(onPressed: _save, child: Text(context.l10n.save)),
+        ElevatedButton(onPressed: _save, child: Text(l10n.save)),
       ],
     );
   }

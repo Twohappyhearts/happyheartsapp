@@ -430,7 +430,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In en, this message translates to:
-  /// **'Use the username your study team gave you. It links your surveys to your account and can’t be changed later.'**
+  /// **'Use the username your study team gave you. It links your surveys to your account.'**
   String get fieldUsernameHelper;
 
   ///
@@ -1924,6 +1924,24 @@ abstract class AppLocalizations {
   ///
   ///
   /// In en, this message translates to:
+  /// **'Could not save your phone number. Check your connection and try again.'**
+  String get profileErrorSavePhone;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get profileEditTitle;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save your username. Check your connection and try again.'**
+  String get profileErrorSaveUsername;
+
+  ///
+  ///
+  /// In en, this message translates to:
   /// **'Could not load lessons. Check your connection and try again.'**
   String get contentErrorLessons;
 
@@ -2004,6 +2022,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit message'**
   String get msgLangEdit;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Conversations'**
+  String get chatConversations;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Your conversations'**
+  String get chatYourConversations;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'New conversation'**
+  String get chatNewConversation;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get chatNew;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the conversation'**
+  String get chatBackToConversation;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'No conversations yet. Start one to message the research team.'**
+  String get chatNoConversations;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load your conversations.'**
+  String get chatListError;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get chatRename;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Rename conversation'**
+  String get chatRenameTitle;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation name'**
+  String get chatRenameHint;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Delete conversation'**
+  String get chatDeleteConversation;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'It will be removed from your list. The research team can still see it.'**
+  String get chatDeleteConversationBody;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update the conversation. Please try again.'**
+  String get chatConversationFailed;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation was deleted.'**
+  String get chatConversationDeleted;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'Messages can only be deleted within 5 minutes.'**
+  String get chatDeleteTooLate;
+
+  ///
+  ///
+  /// In en, this message translates to:
+  /// **'A message can be edited up to 10 times.'**
+  String get chatEditLimit;
 }
 
 class _AppLocalizationsDelegate

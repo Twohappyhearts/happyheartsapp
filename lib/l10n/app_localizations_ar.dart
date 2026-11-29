@@ -189,7 +189,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fieldUsernameHelper =>
-      'استخدم اسم المستخدم الذي أعطاك إياه فريق الدراسة. فهو يربط استبياناتك بحسابك ولا يمكن تغييره لاحقًا.';
+      'استخدم اسم المستخدم الذي أعطاك إياه فريق الدراسة. فهو يربط استبياناتك بحسابك.';
 
   @override
   String get validationUsernameRequired => 'يُرجى إدخال اسم المستخدم';
@@ -1033,6 +1033,17 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر حفظ اسمك. تحقّق من اتصالك وحاول مرة أخرى.';
 
   @override
+  String get profileErrorSavePhone =>
+      'تعذّر حفظ رقم هاتفك. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get profileEditTitle => 'تعديل الملف الشخصي';
+
+  @override
+  String get profileErrorSaveUsername =>
+      'تعذّر حفظ اسم المستخدم. تحقّق من اتصالك وحاول مرة أخرى.';
+
+  @override
   String get contentErrorLessons =>
       'تعذّر تحميل الدروس. تحقّق من اتصالك وحاول مرة أخرى.';
 
@@ -1087,4 +1098,55 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get msgLangEdit => 'تعديل الرسالة';
+
+  @override
+  String get chatConversations => 'المحادثات';
+
+  @override
+  String get chatYourConversations => 'محادثاتك';
+
+  @override
+  String get chatNewConversation => 'محادثة جديدة';
+
+  @override
+  String get chatNew => 'جديدة';
+
+  @override
+  String get chatBackToConversation => 'العودة إلى المحادثة';
+
+  @override
+  String get chatNoConversations =>
+      'لا توجد محادثات بعد. ابدأ محادثة لمراسلة فريق البحث.';
+
+  @override
+  String get chatListError => 'تعذّر تحميل محادثاتك.';
+
+  @override
+  String get chatRename => 'إعادة التسمية';
+
+  @override
+  String get chatRenameTitle => 'إعادة تسمية المحادثة';
+
+  @override
+  String get chatRenameHint => 'اسم المحادثة';
+
+  @override
+  String get chatDeleteConversation => 'حذف المحادثة';
+
+  @override
+  String get chatDeleteConversationBody =>
+      'ستُزال من قائمتك. سيظل بإمكان فريق البحث رؤيتها.';
+
+  @override
+  String get chatConversationFailed =>
+      'تعذّر تحديث المحادثة. يُرجى المحاولة مرة أخرى.';
+
+  @override
+  String get chatConversationDeleted => 'تم حذف هذه المحادثة.';
+
+  @override
+  String get chatDeleteTooLate => 'لا يمكن حذف الرسائل إلا خلال 5 دقائق.';
+
+  @override
+  String get chatEditLimit => 'يمكن تعديل الرسالة 10 مرات كحد أقصى.';
 }
