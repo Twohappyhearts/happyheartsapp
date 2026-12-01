@@ -246,3 +246,16 @@ const Map<String, int> _emergencyRank = {
 /// "911" (or "۹۱۱") appears as a number of its own.
 bool mentionsNumber(String text, String number) =>
     RegExp('(^|\\D)$number(\\D|\$)').hasMatch(asciiDigits(text));
+
+/// The reply shows an answer: some text besides its sources marker.
+bool hasAnswerText(AgentMessage message) => message.parts.any(
+  (p) => p.isText && splitSources(p.text).$1.trim().isNotEmpty,
+);
+
+/// A complete reply can get 👍 / 👎 when the server has it (its id), it did
+/// not fail, and it has an answer: not an empty bubble left by an error.
+bool canRateAnswer(AgentMessage message) =>
+    !message.isUser &&
+    isServerMessageId(message.id) &&
+    !message.isError &&
+    hasAnswerText(message);

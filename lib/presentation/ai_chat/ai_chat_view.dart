@@ -13,12 +13,14 @@ import '../../theme/app_theme.dart';
 import '../../widgets/chat/chat_widgets.dart';
 import 'ai_chat_controller.dart';
 import 'ai_chat_strings.dart';
+import 'ai_rating_strings.dart';
 import 'ai_tool_strings.dart';
+import 'widgets/ai_answer_bubble.dart';
 import 'widgets/ai_conversation_list.dart';
 import 'widgets/ai_message_view.dart';
 import 'widgets/ai_notice_dialog.dart';
-import 'widgets/answer_rating_bar.dart';
 import 'widgets/message_menu.dart';
+import 'widgets/stick_to_end.dart';
 
 /// The AI assistant tab of the Chat screen, in the app's own UI. Same
 /// bubbles, input bar and colors as the Care Team chat: AI notice,
@@ -495,6 +497,22 @@ class _AiChatViewState extends State<AiChatView> {
         _c.status == AiChatStatus.submitted && last.isUser;
     final extra =
         (waitingForFirstToken ? 1 : 0) + (_c.chatProblem != null ? 1 : 0);
+    // At the end (after sending, or while a reply comes in), stay there
+    // once the new items are laid out.
+    return StickToEnd(
+      controller: _scroll,
+      stick: () => _stickToBottom,
+      child: _messageListView(t, msgs, busy, waitingForFirstToken, extra),
+    );
+  }
+
+  Widget _messageListView(
+    AiChatStrings t,
+    List<AgentMessage> msgs,
+    bool busy,
+    bool waitingForFirstToken,
+    int extra,
+  ) {
     return ListView.builder(
       controller: _scroll,
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -560,42 +578,24 @@ class _AiChatViewState extends State<AiChatView> {
                   child: userBubble,
                 ),
               )
-            : ChatBubble(
-                isUser: false,
-                avatar: _aiAvatar,
+            : AiAnswerBubble(
+                message: m,
+                streaming: streaming,
+                time: context.l10n.time(m.createdAt.toLocal()),
                 senderLabel: context.l10n.chatAiTitle,
+                avatar: _aiAvatar,
                 maxWidth: 82.w,
-                footer: streaming
-                    ? null
-                    : Text(
-                        context.l10n.time(m.createdAt.toLocal()),
-                        style: chatMetaTextStyle(),
-                      ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    AiMessageView(
-                      message: m,
-                      streaming: streaming,
-                      strings: t,
-                      toolStrings: AiToolStrings.of(
-                        AppLanguageController.instance.code,
-                      ),
-                      onOpenLink: _openLink,
-                      onOpenDocument: _openDocument,
-                    ),
-                    // Trial ratings, as in the web chat: once the answer is
-                    // complete and has the server's id.
-                    if (!streaming && isServerMessageId(m.id))
-                      AnswerRatingBar(
-                        key: ValueKey('rating-${m.id}'),
-                        messageId: m.id,
-                        rating: _c.ratings[m.id],
-                        onChange: _c.changeRating,
-                      ),
-                  ],
+                strings: t,
+                toolStrings: AiToolStrings.of(
+                  AppLanguageController.instance.code,
                 ),
+                ratingStrings: AiRatingStrings.of(
+                  AppLanguageController.instance.code,
+                ),
+                rating: _c.ratings[m.id],
+                onRate: _c.changeRating,
+                onOpenLink: _openLink,
+                onOpenDocument: _openDocument,
               );
         return Column(
           key: ValueKey(m.id),

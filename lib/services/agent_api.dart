@@ -193,7 +193,8 @@ class AgentApi {
         .toList();
   }
 
-  /// The patient's trial ratings of the answers in a conversation.
+  /// The patient's ratings of the answers in a conversation (older ones may
+  /// have only the trial scores).
   Future<List<AgentAnswerRating>> ratings(String conversationId) async {
     final body = await _json(
       'GET',
@@ -208,9 +209,11 @@ class AgentApi {
   }
 
   /// Changes the patient's rating of one answer. [change] holds only the
-  /// fields to change: 'usability' / 'safety' (null clears the score) and
-  /// 'comment'. Returns the rating as saved, or null when both scores are now
-  /// empty (the server deleted it).
+  /// fields to change: 'thumb' ('up' / 'down'; null clears it), 'reasons'
+  /// (codes of [AgentAnswerRating.reasonCodes]) and 'comment' (up to 500
+  /// characters). Setting 'up' also clears the reasons and the comment on the
+  /// server. Returns the rating as saved, or null when nothing is left of it
+  /// (the server deleted it).
   Future<AgentAnswerRating?> saveRating(
     String messageId,
     Map<String, Object?> change,

@@ -55,7 +55,7 @@ class AiChatController extends ChangeNotifier {
   final Map<String, List<AgentMessage>> _cache = {};
   final Map<String, Future<List<AgentMessage>>> _inflight = {};
 
-  /// conversationId → the patient's trial ratings there (messageId → rating).
+  /// conversationId → the patient's answer ratings there (messageId → rating).
   final Map<String, Map<String, AgentAnswerRating>> _ratings = {};
 
   /// Conversations whose reply the patient stopped: the copy here is partial
@@ -224,8 +224,8 @@ class AiChatController extends ChangeNotifier {
   }
 
   /// Changes the patient's rating of an answer: only the fields in [change]
-  /// ('usability' / 'safety', null clears it; 'comment'). Returns the rating
-  /// as saved, or null when it was deleted. Throws [AgentApiException].
+  /// ('thumb', null clears it; 'reasons'; 'comment'). Returns the rating as
+  /// saved, or null when it was deleted. Throws [AgentApiException].
   Future<AgentAnswerRating?> changeRating(
     String messageId,
     Map<String, Object?> change,
@@ -469,6 +469,8 @@ class AiChatController extends ChangeNotifier {
       }
       if (assembler.errorText != null) {
         chatProblem = AiChatProblem.chatError;
+        // As the server saves it: the reply failed (not to be rated).
+        target.status = 'ERROR';
       }
     } on DioException catch (e) {
       if (!CancelToken.isCancel(e) && !_stale) {
