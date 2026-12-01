@@ -78,8 +78,11 @@ String? fixedReplySituation(String text) {
   return null;
 }
 
+/// "[sources: 2, 4]" at the end of an answer. The model sometimes writes it
+/// with spaces inside the brackets or around ':' and ',' ("[ sources: 3, 9,
+/// 10 ]", "[Source :3]"): all of these count.
 final RegExp _sourcesMarker = RegExp(
-  r'[ \t]*\[sources?:\s*([\d\s,]*)\][ \t]*',
+  r'[ \t]*\[\s*sources?\s*:\s*([\d\s,]*)\][ \t]*',
   caseSensitive: false,
 );
 
