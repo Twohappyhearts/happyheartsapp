@@ -410,10 +410,10 @@ class _ProfileHeaderCard extends StatelessWidget {
                 ),
                 if (p.username != null) ...[
                   const SizedBox(height: 3),
+                  // Wraps instead of cutting the ID off (longer labels,
+                  // large text).
                   Text(
                     context.l10n.profileParticipantId(p.username!),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
                       fontSize: 13,
                       color: AppTheme.textMedium,
@@ -929,8 +929,12 @@ class _EditProfileDialogState extends State<_EditProfileDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    // Wider than the default (40 at each side) and no character counters,
+    // so the Participant ID's help and warning fit without scrolling on a
+    // small phone with large text.
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       title: Text(l10n.profileEditTitle),
       content: SingleChildScrollView(
         child: Column(
@@ -941,14 +945,16 @@ class _EditProfileDialogState extends State<_EditProfileDialog> {
               onTapOutside: (_) =>
                   FocusManager.instance.primaryFocus?.unfocus(),
               controller: _name,
-              autofocus: true,
+              // No autofocus: the keyboard would cover the Participant ID's
+              // help and warning as soon as the dialog opens.
               textCapitalization: TextCapitalization.words,
               textInputAction: TextInputAction.next,
               maxLength: 100,
               decoration: InputDecoration(
                 labelText: l10n.fieldFullName,
                 helperText: l10n.fieldNameHelper,
-                helperMaxLines: 2,
+                helperMaxLines: 3,
+                counterText: '',
                 errorText: _nameError,
               ),
             ),
@@ -971,9 +977,9 @@ class _EditProfileDialogState extends State<_EditProfileDialog> {
             ),
             // The research ID: last, set apart, with a warning that stays.
             if (_hasUsername) ...[
-              const SizedBox(height: 16),
-              const Divider(height: 1),
               const SizedBox(height: 12),
+              const Divider(height: 1),
+              const SizedBox(height: 4),
               TextField(
                 onTapOutside: (_) =>
                     FocusManager.instance.primaryFocus?.unfocus(),
@@ -986,9 +992,10 @@ class _EditProfileDialogState extends State<_EditProfileDialog> {
                 decoration: InputDecoration(
                   labelText: l10n.fieldUsername,
                   helperText: l10n.fieldParticipantIdHelper,
-                  helperMaxLines: 3,
+                  helperMaxLines: 6,
+                  counterText: '',
                   errorText: _usernameError,
-                  errorMaxLines: 3,
+                  errorMaxLines: 4,
                 ),
               ),
               const SizedBox(height: 4),
