@@ -20,6 +20,7 @@ import 'widgets/ai_conversation_list.dart';
 import 'widgets/ai_message_view.dart';
 import 'widgets/ai_notice_dialog.dart';
 import 'widgets/message_menu.dart';
+import 'widgets/stick_to_end.dart';
 
 /// The AI assistant tab of the Chat screen, in the app's own UI. Same
 /// bubbles, input bar and colors as the Care Team chat: AI notice,
@@ -496,6 +497,22 @@ class _AiChatViewState extends State<AiChatView> {
         _c.status == AiChatStatus.submitted && last.isUser;
     final extra =
         (waitingForFirstToken ? 1 : 0) + (_c.chatProblem != null ? 1 : 0);
+    // At the end (after sending, or while a reply comes in), stay there
+    // once the new items are laid out.
+    return StickToEnd(
+      controller: _scroll,
+      stick: () => _stickToBottom,
+      child: _messageListView(t, msgs, busy, waitingForFirstToken, extra),
+    );
+  }
+
+  Widget _messageListView(
+    AiChatStrings t,
+    List<AgentMessage> msgs,
+    bool busy,
+    bool waitingForFirstToken,
+    int extra,
+  ) {
     return ListView.builder(
       controller: _scroll,
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
