@@ -469,6 +469,8 @@ class AiChatController extends ChangeNotifier {
       }
       if (assembler.errorText != null) {
         chatProblem = AiChatProblem.chatError;
+        // As the server saves it: the reply failed (not to be rated).
+        target.status = 'ERROR';
       }
     } on DioException catch (e) {
       if (!CancelToken.isCancel(e) && !_stale) {

@@ -4,7 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:happyhearts/l10n/app_localizations.dart';
+import 'package:happyhearts/presentation/ai_chat/agent_reply.dart';
+import 'package:happyhearts/presentation/ai_chat/ai_chat_strings.dart';
 import 'package:happyhearts/presentation/ai_chat/ai_rating_strings.dart';
+import 'package:happyhearts/presentation/ai_chat/ai_tool_strings.dart';
+import 'package:happyhearts/presentation/ai_chat/widgets/ai_answer_bubble.dart';
+import 'package:happyhearts/presentation/ai_chat/widgets/ai_message_view.dart';
 import 'package:happyhearts/presentation/ai_chat/widgets/answer_thumbs.dart';
 import 'package:happyhearts/services/agent_api.dart';
 import 'package:happyhearts/services/agent_messages.dart';
@@ -155,6 +160,7 @@ void main() {
 
     // The thanks goes away by itself.
     await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
     expect(find.text(_en.thanks), findsNothing);
 
     await _tap(tester, find.byTooltip(_en.helpful));
@@ -196,8 +202,13 @@ void main() {
     });
     expect(find.text(_en.sheetTitle), findsNothing);
     expect(find.byIcon(Icons.thumb_down), findsOneWidget);
-    expect(find.text(_en.tellUsMore), findsOneWidget);
+    // The thanks takes the place of "Tell us more" for a moment.
     expect(find.text(_en.thanks), findsOneWidget);
+    expect(find.text(_en.tellUsMore), findsNothing);
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    expect(find.text(_en.thanks), findsNothing);
+    expect(find.text(_en.tellUsMore), findsOneWidget);
     expect(server.saved?.reasons, ['unclear', 'other']);
   });
 
@@ -213,10 +224,17 @@ void main() {
     ]);
     expect(find.text(_en.sheetTitle), findsNothing);
     expect(find.byIcon(Icons.thumb_down), findsOneWidget);
+    // Only closed, nothing submitted: no thanks.
+    expect(find.text(_en.thanks), findsNothing);
+    expect(find.text(_en.tellUsMore), findsOneWidget);
 
+    // Closed by tapping outside it: no thanks either.
     await _tap(tester, find.text(_en.tellUsMore));
     expect(find.text(_en.sheetTitle), findsOneWidget);
-    await _tap(tester, find.text(_en.skip));
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+    expect(find.text(_en.sheetTitle), findsNothing);
+    expect(find.text(_en.thanks), findsNothing);
     expect(server.changes, hasLength(1));
 
     await _tap(tester, find.byTooltip(_en.notHelpful));
@@ -320,6 +338,158 @@ void main() {
     expect(find.byIcon(Icons.thumb_down), findsOneWidget);
     expect(find.text(_en.saveError), findsNothing);
     expect(server.saved?.reasons, ['unhelpful']);
+  });
+
+  testWidgets('the line keeps its height: thanks, "Tell us more" and errors '
+      'never make it taller', (tester) async {
+    final server = _FakeServer();
+    await tester.pumpWidget(_Harness(server));
+    double height() => tester.getSize(find.byType(AnswerThumbs)).height;
+    final start = height();
+    expect(start, AnswerThumbs.tapSize);
+
+    await _tap(tester, find.byTooltip(_en.helpful));
+    expect(find.text(_en.thanks), findsOneWidget);
+    expect(height(), start);
+
+    await _tap(tester, find.byTooltip(_en.notHelpful));
+    await _tap(tester, find.text(_en.reason('unclear')));
+    await _tap(tester, find.text(_en.submit));
+    expect(find.text(_en.thanks), findsOneWidget);
+    expect(height(), start);
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+    expect(find.text(_en.tellUsMore), findsOneWidget);
+    expect(height(), start);
+
+    server.fail = true;
+    await _tap(tester, find.byTooltip(_en.helpful));
+    expect(find.text(_en.saveError), findsOneWidget);
+    expect(height(), start);
+  });
+
+  group('in the chat (AiAnswerBubble)', () {
+    final t = AiChatStrings.of('en');
+    const time = '3:25 PM';
+
+    AgentMessage reply({
+      String id = _id,
+      String text = 'Rest and drink water.',
+      String? status,
+    }) => AgentMessage.fromJson({
+      'id': id,
+      'role': 'assistant',
+      'status': ?status,
+      'parts': [
+        if (text.isNotEmpty) {'type': 'text', 'text': text},
+      ],
+    });
+
+    Future<void> show(
+      WidgetTester tester,
+      AgentMessage m, {
+      bool streaming = false,
+    }) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ListView(
+              children: [
+                AiAnswerBubble(
+                  message: m,
+                  streaming: streaming,
+                  time: time,
+                  senderLabel: 'AI Assistant',
+                  avatar: const SizedBox(width: 32, height: 32),
+                  maxWidth: 300,
+                  strings: t,
+                  toolStrings: AiToolStrings.of('en'),
+                  ratingStrings: _en,
+                  rating: null,
+                  onRate: (id, change) async => null,
+                  onOpenLink: (_) {},
+                  onOpenDocument: (_) async {},
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+    }
+
+    testWidgets('👍 / 👎 sit in the time line under the bubble, not in it', (
+      tester,
+    ) async {
+      await show(tester, reply());
+      final thumbs = find.byType(AnswerThumbs);
+      expect(thumbs, findsOneWidget);
+      final bubble = find
+          .ancestor(
+            of: find.byType(AiMessageView),
+            matching: find.byType(Container),
+          )
+          .first;
+      expect(
+        find.descendant(of: bubble, matching: find.byTooltip(_en.helpful)),
+        findsNothing,
+      );
+      // The time is in the same line, at its start; the thumbs at its end.
+      expect(
+        find.descendant(of: thumbs, matching: find.text(time)),
+        findsOneWidget,
+      );
+      final bubbleRect = tester.getRect(bubble);
+      final up = tester.getRect(find.byTooltip(_en.helpful));
+      final down = tester.getRect(find.byTooltip(_en.notHelpful));
+      final timeRect = tester.getRect(find.text(time));
+      expect(up.top, greaterThanOrEqualTo(bubbleRect.bottom));
+      expect((up.center.dy - timeRect.center.dy).abs(), lessThan(1));
+      expect(timeRect.left, lessThan(up.left));
+      expect(up.right, lessThanOrEqualTo(down.left));
+      // Small icons, tap areas of at least 40 x 40.
+      expect(tester.getSize(find.byIcon(Icons.thumb_up_outlined)).width, 17);
+      expect(up.width, greaterThanOrEqualTo(40));
+      expect(up.height, greaterThanOrEqualTo(40));
+    });
+
+    testWidgets('no 👍 / 👎 for a failed reply, an empty one, one still '
+        'on its way, or one the server does not have yet', (tester) async {
+      Future<void> expectNoThumbs(
+        AgentMessage m, {
+        bool streaming = false,
+      }) async {
+        await show(tester, m, streaming: streaming);
+        expect(find.byType(AnswerThumbs), findsNothing);
+        expect(find.byTooltip(_en.helpful), findsNothing);
+      }
+
+      // An error: saved as ERROR, with or without some text.
+      await expectNoThumbs(reply(status: 'ERROR', text: ''));
+      expect(find.text(time), findsOneWidget);
+      await expectNoThumbs(reply(status: 'ERROR'));
+      // An empty reply (no text, or only the sources marker).
+      await expectNoThumbs(reply(text: ''));
+      await expectNoThumbs(reply(text: '[sources: 1]'));
+      // Still streaming: no time line at all.
+      await expectNoThumbs(reply(), streaming: true);
+      expect(find.text(time), findsNothing);
+      // Not saved by the server yet (a local id).
+      await expectNoThumbs(reply(id: 'reply-1732400000000'));
+
+      // A normal or stopped reply with text can be rated.
+      await show(tester, reply(status: 'NORMAL'));
+      expect(find.byType(AnswerThumbs), findsOneWidget);
+      await show(tester, reply(status: 'INTERRUPTED'));
+      expect(find.byType(AnswerThumbs), findsOneWidget);
+    });
+
+    test('the status comes from history', () {
+      expect(reply(status: 'ERROR').isError, isTrue);
+      expect(reply().isError, isFalse);
+      expect(canRateAnswer(reply()), isTrue);
+      expect(canRateAnswer(reply(status: 'ERROR')), isFalse);
+    });
   });
 
   group('texts', () {

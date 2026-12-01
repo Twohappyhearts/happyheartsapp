@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -7,21 +8,29 @@ import '../../../services/agent_messages.dart';
 import '../../../theme/app_theme.dart';
 import '../ai_rating_strings.dart';
 
-/// 👍 / 👎 under a complete AI answer, saved to agent_answer_ratings
-/// (/api/agent/ratings).
+/// The line under a complete AI answer: [leading] (the time) at the start,
+/// small 👍 / 👎 at the end, saved to agent_answer_ratings
+/// (/api/agent/ratings). Rating is not an everyday action, so it stays out
+/// of the answer bubble and out of the way (decision 0008, layout A).
 ///   - 👍 is saved right away; tapping it again clears it.
 ///   - 👎 is saved right away and opens "What was wrong?": reasons (several
 ///     can be picked) and, with "Other", a text box. Submit saves them; Skip
-///     keeps the 👎 only. Under a 👎, "Tell us more" opens it again. Tapping
-///     👎 again clears it.
+///     keeps the 👎 only. With a 👎, "Tell us more" before the thumbs opens
+///     it again. Tapping 👎 again clears it.
+///   - "Thanks for your feedback" after a 👍 or a Submit, for 3 s, in the
+///     place of "Tell us more"; not when the sheet is only closed.
 ///   - Changes go out one after another, in tap order. A change that fails
 ///     goes back to what is saved and says it could not save.
+///   - The line keeps one height whatever it shows, so the chat never jumps.
 /// An answer that has only the trial scores (usability / safety, builds up
 /// to 79) shows as not rated.
 class AnswerThumbs extends StatefulWidget {
   final String messageId;
   final AgentAnswerRating? rating;
   final AiRatingStrings strings;
+
+  /// At the start of the line (the time of the answer).
+  final Widget? leading;
 
   /// Saves [change] ('thumb' / 'reasons' / 'comment'); returns the rating as
   /// saved, or null when it was deleted. Throws when it could not save.
@@ -36,8 +45,12 @@ class AnswerThumbs extends StatefulWidget {
     required this.rating,
     required this.strings,
     required this.onChange,
+    this.leading,
     super.key,
   });
+
+  /// Each thumb can be tapped in a 40 x 40 area, though it looks smaller.
+  static const double tapSize = 40;
 
   @override
   State<AnswerThumbs> createState() => _AnswerThumbsState();
@@ -213,6 +226,7 @@ class _AnswerThumbsState extends State<AnswerThumbs> {
               final saved = change['comment'];
               if (saved is String) _comment = saved;
             });
+            _showThanks();
           } else if (!_sheetOpen) {
             // The sheet was swiped away while saving: say it here.
             _showFailure();
@@ -227,22 +241,87 @@ class _AnswerThumbsState extends State<AnswerThumbs> {
       // Catch up with what was saved while the sheet was open.
       if (_pending == 0) _showSaved();
     });
-    if (_thumb == _down && !_failed) _showThanks();
   }
 
   @override
   Widget build(BuildContext context) {
     final t = widget.strings;
+    const fontSize = 11.5;
+    const lineHeight = 1.3;
     final small = GoogleFonts.plusJakartaSans(
-      fontSize: 12,
+      fontSize: fontSize,
+      height: lineHeight,
       color: AppTheme.textMedium,
     );
+    // One height for the line, enough for the thumbs' tap areas and for a
+    // two-line message at the phone's text size.
+    final height = math.max(
+      AnswerThumbs.tapSize,
+      MediaQuery.textScalerOf(context).scale(fontSize) * lineHeight * 2,
+    );
     final down = _thumb == _down;
-    return Padding(
-      padding: const EdgeInsets.only(top: 2),
-      child: Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
+
+    // Before the thumbs: an error, the thanks, "Tell us more" (with a 👎),
+    // or nothing, one at a time in the same place.
+    final String kind;
+    final Widget note;
+    if (_failed || _thanked) {
+      kind = _failed ? 'error' : 'thanks';
+      note = Semantics(
+        liveRegion: true,
+        child: Text(
+          _failed ? t.saveError : t.thanks,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          textAlign: TextAlign.end,
+          style: _failed ? small.copyWith(color: AppTheme.errorColor) : small,
+        ),
+      );
+    } else if (down) {
+      kind = 'more';
+      note = TextButton(
+        onPressed: _openSheet,
+        style: TextButton.styleFrom(
+          foregroundColor: AppTheme.primary,
+          minimumSize: const Size(0, AnswerThumbs.tapSize),
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          visualDensity: VisualDensity.compact,
+        ),
+        child: Text(
+          t.tellUsMore,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: small.copyWith(
+            color: AppTheme.primary,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      );
+    } else {
+      kind = 'none';
+      note = const SizedBox.shrink();
+    }
+
+    return SizedBox(
+      height: height,
+      child: Row(
         children: [
+          ?widget.leading,
+          const SizedBox(width: 8),
+          Expanded(
+            child: Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                layoutBuilder: (current, previous) => Stack(
+                  alignment: AlignmentDirectional.centerEnd,
+                  children: [...previous, ?current],
+                ),
+                child: KeyedSubtree(key: ValueKey(kind), child: note),
+              ),
+            ),
+          ),
           _ThumbButton(
             icon: Icons.thumb_up_outlined,
             selectedIcon: Icons.thumb_up,
@@ -257,38 +336,6 @@ class _AnswerThumbsState extends State<AnswerThumbs> {
             label: t.notHelpful,
             onTap: _tapDown,
           ),
-          if (down)
-            TextButton(
-              onPressed: _openSheet,
-              style: TextButton.styleFrom(
-                foregroundColor: AppTheme.primary,
-                minimumSize: const Size(0, 36),
-                padding: const EdgeInsets.symmetric(horizontal: 6),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                visualDensity: VisualDensity.compact,
-              ),
-              child: Text(
-                t.tellUsMore,
-                style: small.copyWith(
-                  color: AppTheme.primary,
-                  decoration: TextDecoration.underline,
-                  decorationColor: AppTheme.primary,
-                ),
-              ),
-            ),
-          if (_failed || _thanked)
-            Padding(
-              padding: const EdgeInsetsDirectional.only(start: 6),
-              child: Semantics(
-                liveRegion: true,
-                child: Text(
-                  _failed ? t.saveError : t.thanks,
-                  style: _failed
-                      ? small.copyWith(color: AppTheme.errorColor)
-                      : small,
-                ),
-              ),
-            ),
         ],
       ),
     );
@@ -308,7 +355,11 @@ String _fitComment(String s) {
   return out.toString();
 }
 
-/// One small thumb: outlined, filled in the primary color when selected.
+/// Unselected thumbs: a grey between the theme's medium and light text.
+const Color _thumbGrey = Color(0xFF64748B);
+
+/// One small thumb: a grey outline, filled in the primary color when
+/// selected. The icon is small; the tap area is [AnswerThumbs.tapSize].
 class _ThumbButton extends StatelessWidget {
   final IconData icon;
   final IconData selectedIcon;
@@ -332,11 +383,14 @@ class _ThumbButton extends StatelessWidget {
         onPressed: onTap,
         tooltip: label,
         padding: EdgeInsets.zero,
-        constraints: const BoxConstraints.tightFor(width: 40, height: 40),
+        constraints: const BoxConstraints.tightFor(
+          width: AnswerThumbs.tapSize,
+          height: AnswerThumbs.tapSize,
+        ),
         icon: Icon(
           selected ? selectedIcon : icon,
-          size: 18,
-          color: selected ? AppTheme.primary : AppTheme.textMedium,
+          size: 17,
+          color: selected ? AppTheme.primary : _thumbGrey,
         ),
       ),
     );

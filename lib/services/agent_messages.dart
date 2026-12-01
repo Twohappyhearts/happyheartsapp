@@ -106,16 +106,24 @@ class AgentMessage {
   /// message adds a version, and "‹ 2/3 ›" switches between them.
   List<String> siblingIds;
 
+  /// How the server saved it: NORMAL, INTERRUPTED, AWAITING_APPROVAL or
+  /// ERROR (null for messages made on this phone until they are reloaded).
+  String? status;
+
   AgentMessage({
     required this.id,
     required this.role,
     required this.parts,
     DateTime? createdAt,
     List<String>? siblingIds,
+    this.status,
   }) : createdAt = createdAt ?? DateTime.now(),
        siblingIds = siblingIds ?? [id];
 
   bool get isUser => role == 'user';
+
+  /// The reply failed (saved as ERROR, or an error came in its stream).
+  bool get isError => status == 'ERROR';
 
   /// The plain text of the message (text parts joined).
   String get text => parts.where((p) => p.isText).map((p) => p.text).join('\n');
@@ -135,6 +143,7 @@ class AgentMessage {
       parts: parts,
       createdAt: DateTime.tryParse((j['createdAt'] as String?) ?? ''),
       siblingIds: siblings.isEmpty ? [id] : siblings,
+      status: j['status'] as String?,
     );
   }
 
