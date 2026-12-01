@@ -192,6 +192,35 @@ void main() {
     });
   });
 
+  group('sources marker', () {
+    test('spaces inside the brackets and around ":" and "," still count', () {
+      for (final (marker, refs) in [
+        ('[sources: 3, 9]', [3, 9]),
+        ('[ sources: 3, 9, 10 ]', [3, 9, 10]),
+        ('[Sources:3]', [3]),
+        ('[source: 4]', [4]),
+        ('[ Source : 2 ,5 ]', [2, 5]),
+        ('[SOURCES :1,1, 2]', [1, 2]),
+      ]) {
+        final (text, found) = splitSources('Rest and drink water.\n\n$marker');
+        expect(text, 'Rest and drink water.', reason: marker);
+        expect(found, refs, reason: marker);
+      }
+    });
+
+    test('text without a marker is unchanged', () {
+      for (final t in [
+        'See [the guide] for more.',
+        'Resources: 3 hospitals nearby.',
+        '[sources]',
+      ]) {
+        final (text, refs) = splitSources(t);
+        expect(text, t);
+        expect(refs, isEmpty);
+      }
+    });
+  });
+
   group('texts', () {
     test('Arabic plural of sources', () {
       final ar = AiChatStrings.of('ar');
