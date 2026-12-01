@@ -11,11 +11,16 @@ import '../ai_chat_strings.dart';
 import '../ai_tool_strings.dart';
 import 'ai_markdown.dart';
 
-/// The content of one assistant reply: each search the assistant runs (the
-/// HappyHearts library or trusted websites, live while it runs, tap to see
-/// what it found), the answer with its sources, a status line while it is on
-/// its way, and 911 / 988 replies in a red box with call buttons. The model's
-/// reasoning is not shown to patients.
+/// The content of one assistant reply: the answer with its sources, a status
+/// line while it is on its way ("Thinking…", "Searching the HappyHearts
+/// library…", "Writing your answer…"), and 911 / 988 replies in a red box
+/// with call buttons.
+///
+/// Patients do not see how the answer was made: not the model's reasoning,
+/// and not the searches (what was searched, what came back, or the text of
+/// the documents found), live or in history, as the retrieved text can hold
+/// dosing or treatment advice. The sources pill at the end of an answer
+/// stays (titles and links only).
 class AiMessageView extends StatelessWidget {
   final AgentMessage message;
 
@@ -92,19 +97,6 @@ class AiMessageView extends StatelessWidget {
     var hasText = false;
     final results = collectSearchResults(message);
     for (final p in message.parts) {
-      // Each search where it happened in the reply, usually before the answer.
-      if (p.isTool &&
-          (p.toolName == kSearchTool || p.toolName == kWebSearchTool)) {
-        children.add(
-          _ToolActivity(
-            key: ValueKey('tool-${p.toolCallId}'),
-            part: p,
-            strings: toolStrings,
-            onOpenLink: onOpenLink,
-          ),
-        );
-        continue;
-      }
       if (!p.isText || p.text.trim().isEmpty) continue;
       hasText = true;
       final (text, refs) = splitSources(p.text);
@@ -151,16 +143,29 @@ class AiMessageView extends StatelessWidget {
       }
     }
 
-    // While nothing is searching and no text has come yet: "Thinking…" before
-    // any search, "Writing your answer…" after them. (A running search shows
-    // its own row above.)
-    final searching = searches.any((p) => p.isRunning);
-    final waiting = streaming && !hasText;
-    if (waiting && !searching) {
+    // While the reply is on its way, one status line at the end so the
+    // patient can see the assistant is working: which kind of source it is
+    // searching (never what it searched for), else "Thinking…" before any
+    // search and "Writing your answer…" after them until text comes. The
+    // same key keeps one line (and its 8 s "can take up to 30 seconds" hint)
+    // while the text changes.
+    final running = searches.where((p) => p.isRunning).toList();
+    final String? status = !streaming
+        ? null
+        : running.isNotEmpty
+        ? (running.any((p) => p.toolName == kWebSearchTool)
+              ? toolStrings.searchingWeb
+              : toolStrings.searchingLibrary)
+        : hasText
+        ? null
+        : searches.isNotEmpty
+        ? strings.writingAnswer
+        : strings.thinking;
+    if (status != null) {
       children.add(
         AiWaitingStatus(
           key: const ValueKey('waiting'),
-          label: searches.isNotEmpty ? strings.writingAnswer : strings.thinking,
+          label: status,
           hint: strings.waitHint,
         ),
       );
@@ -558,200 +563,6 @@ class _SourceChipsState extends State<_SourceChips> {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// One search the assistant ran: a spinner while it runs, then what it
-/// searched and how many results came back. Tap to see the results.
-class _ToolActivity extends StatefulWidget {
-  final AgentPart part;
-  final AiToolStrings strings;
-  final void Function(Uri uri) onOpenLink;
-
-  const _ToolActivity({
-    required this.part,
-    required this.strings,
-    required this.onOpenLink,
-    super.key,
-  });
-
-  @override
-  State<_ToolActivity> createState() => _ToolActivityState();
-}
-
-class _ToolActivityState extends State<_ToolActivity> {
-  bool _open = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = widget.part;
-    final t = widget.strings;
-    final web = p.toolName == kWebSearchTool;
-    final running = p.isRunning;
-    final failed = p.state == 'output-error';
-    final results = p.state == 'output-available'
-        ? (p.outputMap['results'] as List? ?? const [])
-              .whereType<Map>()
-              .map((r) => Map<String, dynamic>.from(r))
-              .toList()
-        : const <Map<String, dynamic>>[];
-    final label = failed
-        ? t.searchFailed
-        : running
-        ? (web ? t.searchingWeb : t.searchingLibrary)
-        : (web ? t.searchedWeb : t.searchedLibrary);
-    // Shown after the query, as on the dashboard: "Searched … · “query” · 8 results".
-    final count = !failed && !running ? ' · ${t.results(results.length)}' : '';
-    final style = GoogleFonts.plusJakartaSans(
-      fontSize: 12.5,
-      color: AppTheme.textMedium,
-    );
-    final canOpen = results.isNotEmpty;
-    final input = p.input;
-    final query = input is Map ? (input['query'] as String?)?.trim() ?? '' : '';
-
-    return Container(
-      decoration: BoxDecoration(
-        color: AppTheme.surfaceVariantLight,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          InkWell(
-            borderRadius: BorderRadius.circular(10),
-            onTap: canOpen ? () => setState(() => _open = !_open) : null,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-              child: Row(
-                children: [
-                  SizedBox(
-                    width: 15,
-                    height: 15,
-                    child: running
-                        ? const CircularProgressIndicator(
-                            strokeWidth: 1.8,
-                            color: AppTheme.purple,
-                          )
-                        : Icon(
-                            failed
-                                ? Icons.error_outline_rounded
-                                : web
-                                ? Icons.public_rounded
-                                : Icons.menu_book_outlined,
-                            size: 15,
-                            color: failed
-                                ? AppTheme.errorColor
-                                : AppTheme.purple,
-                          ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text.rich(
-                      TextSpan(
-                        text: label,
-                        children: [
-                          if (query.isNotEmpty)
-                            TextSpan(
-                              text: ' · “$query”',
-                              style: TextStyle(color: AppTheme.textLight),
-                            ),
-                          if (count.isNotEmpty) TextSpan(text: count),
-                        ],
-                      ),
-                      style: style,
-                    ),
-                  ),
-                  if (canOpen)
-                    Icon(
-                      _open
-                          ? Icons.expand_less_rounded
-                          : Icons.expand_more_rounded,
-                      size: 18,
-                      color: AppTheme.textLight,
-                    ),
-                ],
-              ),
-            ),
-          ),
-          if (_open)
-            Padding(
-              padding: const EdgeInsetsDirectional.fromSTEB(33, 0, 10, 10),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [for (final r in results) _resultRow(r, style)],
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  /// One search result as the dashboard shows it: title · section, then the
-  /// retrieved text (first 4 lines). Only website results open a page.
-  Widget _resultRow(Map<String, dynamic> r, TextStyle style) {
-    final web = widget.part.toolName == kWebSearchTool;
-    final title = (r['title'] as String?)?.trim() ?? '';
-    final section = (r['section'] as String?)?.trim() ?? '';
-    final content = (r['content'] as String?)?.trim() ?? '';
-    final url = web && r['url'] is String
-        ? Uri.tryParse(r['url'] as String)
-        : null;
-    final heading = Text.rich(
-      TextSpan(
-        text: title.isEmpty ? '—' : title,
-        style: url != null
-            ? TextStyle(
-                color: AppTheme.primary,
-                decoration: TextDecoration.underline,
-                decorationColor: AppTheme.primary,
-              )
-            : null,
-        children: [
-          if (section.isNotEmpty && section != title)
-            TextSpan(
-              text: ' · $section',
-              style: TextStyle(
-                fontWeight: FontWeight.w400,
-                color: AppTheme.textLight,
-                decoration: TextDecoration.none,
-              ),
-            ),
-        ],
-      ),
-      style: style.copyWith(
-        color: AppTheme.textDark,
-        fontWeight: FontWeight.w600,
-      ),
-    );
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          url == null
-              ? heading
-              : GestureDetector(
-                  onTap: () => widget.onOpenLink(url),
-                  child: heading,
-                ),
-          if (content.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text(
-                content,
-                maxLines: 4,
-                overflow: TextOverflow.ellipsis,
-                style: style.copyWith(
-                  fontSize: 12,
-                  height: 1.4,
-                  color: AppTheme.textMedium,
-                ),
-              ),
-            ),
-        ],
       ),
     );
   }
