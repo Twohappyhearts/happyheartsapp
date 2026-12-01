@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../services/app_language.dart';
 import '../../services/inbox_service.dart';
 import '../../theme/app_theme.dart';
+import '../../widgets/rich_html_text.dart';
 import 'inbox_strings.dart';
 
 /// Opens the broadcast inbox.
@@ -295,14 +296,38 @@ class _MessageCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 10),
-          SelectableText(
-            item.content,
-            style: GoogleFonts.plusJakartaSans(
-              fontSize: 14.5,
-              height: 1.5,
-              color: AppTheme.textDark,
+          if (item.title != null) ...[
+            SelectableText(
+              item.title!,
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 15.5,
+                fontWeight: FontWeight.w700,
+                height: 1.35,
+                color: AppTheme.textDark,
+              ),
             ),
-          ),
+            const SizedBox(height: 6),
+          ],
+          if (item.bodyHtml != null)
+            SelectionArea(
+              child: RichHtmlText(
+                html: item.bodyHtml!,
+                baseStyle: GoogleFonts.plusJakartaSans(
+                  fontSize: 14.5,
+                  height: 1.5,
+                  color: AppTheme.textDark,
+                ),
+              ),
+            )
+          else
+            SelectableText(
+              item.content,
+              style: GoogleFonts.plusJakartaSans(
+                fontSize: 14.5,
+                height: 1.5,
+                color: AppTheme.textDark,
+              ),
+            ),
         ],
       ),
     );

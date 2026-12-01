@@ -1093,6 +1093,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get chatEditLimit => '每条消息最多可编辑 10 次。';
+
+  @override
+  String get pushNewTeamMessage => '研究团队发来一条新消息';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -2184,4 +2187,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get chatEditLimit => '每則訊息最多可編輯 10 次。';
+
+  @override
+  String get pushNewTeamMessage => '研究團隊傳來一則新訊息';
 }

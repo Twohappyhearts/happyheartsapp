@@ -1149,4 +1149,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get chatEditLimit => 'يمكن تعديل الرسالة 10 مرات كحد أقصى.';
+
+  @override
+  String get pushNewTeamMessage => 'رسالة جديدة من فريق البحث';
 }

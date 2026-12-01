@@ -1159,4 +1159,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get chatEditLimit => 'Mỗi tin nhắn chỉ có thể sửa tối đa 10 lần.';
+
+  @override
+  String get pushNewTeamMessage => 'Tin nhắn mới từ nhóm nghiên cứu';
 }

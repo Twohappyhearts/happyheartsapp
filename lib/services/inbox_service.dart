@@ -18,22 +18,35 @@ class InboxItem {
   /// The sender's Display ID (else full name); null when neither is set.
   final String? senderName;
 
+  /// Broadcasts with a title and a rich-text body (the dashboard editor's
+  /// HTML). Older ones have only [content] (plain text).
+  final String? title;
+  final String? bodyHtml;
+
   const InboxItem({
     required this.id,
     required this.content,
     required this.createdAt,
     this.unread = false,
     this.senderName,
+    this.title,
+    this.bodyHtml,
   });
 
   factory InboxItem.fromJson(Map<String, dynamic> j) {
-    final name = (j['sender_name'] as String?)?.trim();
+    String? text(String key) {
+      final v = (j[key] as String?)?.trim();
+      return v == null || v.isEmpty ? null : v;
+    }
+
     return InboxItem(
       id: j['id'].toString(),
       content: (j['content'] as String?) ?? '',
       createdAt: DateTime.parse(j['created_at'] as String).toLocal(),
       unread: j['unread'] == true,
-      senderName: name == null || name.isEmpty ? null : name,
+      senderName: text('sender_name'),
+      title: text('title'),
+      bodyHtml: text('body_html'),
     );
   }
 }

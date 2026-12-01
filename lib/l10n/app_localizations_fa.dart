@@ -1155,4 +1155,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get chatEditLimit => 'هر پیام را حداکثر ۱۰ بار می‌توان ویرایش کرد.';
+
+  @override
+  String get pushNewTeamMessage => 'پیام جدید از تیم پژوهش';
 }

@@ -335,5 +335,6 @@
   "chatConversationFailed": "无法更新对话，请重试。",
   "chatConversationDeleted": "此对话已删除。",
   "chatDeleteTooLate": "消息只能在发送后 5 分钟内删除。",
-  "chatEditLimit": "每条消息最多可编辑 10 次。"
+  "chatEditLimit": "每条消息最多可编辑 10 次。",
+  "pushNewTeamMessage": "研究团队发来一条新消息"
 }

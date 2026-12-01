@@ -335,5 +335,6 @@
   "chatConversationFailed": "به‌روزرسانی گفتگو ممکن نشد. لطفاً دوباره تلاش کنید.",
   "chatConversationDeleted": "این گفتگو حذف شده است.",
   "chatDeleteTooLate": "پیام‌ها فقط تا ۵ دقیقه پس از ارسال قابل حذف هستند.",
-  "chatEditLimit": "هر پیام را حداکثر ۱۰ بار می‌توان ویرایش کرد."
+  "chatEditLimit": "هر پیام را حداکثر ۱۰ بار می‌توان ویرایش کرد.",
+  "pushNewTeamMessage": "پیام جدید از تیم پژوهش"
 }

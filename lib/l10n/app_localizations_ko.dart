@@ -1105,4 +1105,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get chatEditLimit => '메시지는 최대 10번까지 수정할 수 있습니다.';
+
+  @override
+  String get pushNewTeamMessage => '연구팀에서 새 메시지가 도착했습니다';
 }

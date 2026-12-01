@@ -335,5 +335,6 @@
   "chatConversationFailed": "Không thể cập nhật cuộc trò chuyện. Vui lòng thử lại.",
   "chatConversationDeleted": "Cuộc trò chuyện này đã bị xóa.",
   "chatDeleteTooLate": "Chỉ có thể xóa tin nhắn trong vòng 5 phút.",
-  "chatEditLimit": "Mỗi tin nhắn chỉ có thể sửa tối đa 10 lần."
+  "chatEditLimit": "Mỗi tin nhắn chỉ có thể sửa tối đa 10 lần.",
+  "pushNewTeamMessage": "Tin nhắn mới từ nhóm nghiên cứu"
 }

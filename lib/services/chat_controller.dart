@@ -28,6 +28,9 @@ class ChatController extends ChangeNotifier {
   bool _alive = true;
   bool _initializing = false;
 
+  /// From a tapped notification while the first load was running.
+  String? _openAfterInit;
+
   /// Changes whenever another conversation is opened or a new one started: async
   /// work for the previous one (pages, Realtime, names) is then dropped.
   int _thread = 0;
@@ -125,7 +128,20 @@ class ChatController extends ChangeNotifier {
     } finally {
       _initializing = false;
       _notify();
+      final pending = _openAfterInit;
+      _openAfterInit = null;
+      if (pending != null && !_stale) unawaited(open(pending));
     }
+  }
+
+  /// Opens a conversation from a tapped notification (after the first load, if
+  /// it is still running).
+  void openFromNotification(String conversationId) {
+    if (_initializing) {
+      _openAfterInit = conversationId;
+      return;
+    }
+    unawaited(open(conversationId));
   }
 
   /// Clears the thread on screen and switches to [conversationId] (null: a new one).

@@ -2118,6 +2118,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A message can be edited up to 10 times.'**
   String get chatEditLimit;
+
+  /// In-app notice when a research team message arrives while the app is open
+  ///
+  /// In en, this message translates to:
+  /// **'New message from the research team'**
+  String get pushNewTeamMessage;
 }
 
 class _AppLocalizationsDelegate

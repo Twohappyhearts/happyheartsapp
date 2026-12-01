@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 
 import 'core/app_export.dart';
@@ -6,6 +8,7 @@ import 'widgets/custom_error_widget.dart';
 import './services/app_language.dart';
 import './services/auth_service.dart';
 import './services/inbox_service.dart';
+import './services/push_service.dart';
 import './services/supabase_service.dart';
 import './services/tracking_service.dart';
 
@@ -22,6 +25,8 @@ void main() async {
   TrackingService.instance.start();
   // Broadcast inbox: unread count for the ☰ button and the menu.
   InboxService.instance.start();
+  // Push notifications (Firebase): registers this phone for the signed-in account.
+  unawaited(PushService.instance.start());
 
   bool hasShownError = false;
 
@@ -78,6 +83,8 @@ class MyApp extends StatelessWidget {
               child: child!,
             ),
             debugShowCheckedModeBanner: false,
+            // In-app notices for push notifications that arrive while the app is open.
+            scaffoldMessengerKey: PushService.instance.messengerKey,
             routerConfig: appRouter,
           );
         },

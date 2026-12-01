@@ -10,6 +10,7 @@ import '../../services/auth_service.dart';
 import '../../services/chat_controller.dart';
 import '../../services/chat_service.dart';
 import '../../services/message_language_settings.dart';
+import '../../services/push_service.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/app_menu.dart';
 import '../../widgets/chat/chat_widgets.dart';
@@ -64,6 +65,9 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     AuthService.instance.addListener(_onAuthChanged);
     _scrollController.addListener(_onScroll);
     _bind();
+    PushService.instance.conversationToOpen.addListener(_openFromPush);
+    PushService.instance.conversationOnScreen = _conversationOnScreen;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openFromPush());
     // Languages the research team reads, for the check before sending.
     MessageLanguageSettings.instance.prefetch();
     // Let the Care Team chat render first, then start the AI assistant.
@@ -77,6 +81,10 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
     _aiPrewarm?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     AuthService.instance.removeListener(_onAuthChanged);
+    PushService.instance.conversationToOpen.removeListener(_openFromPush);
+    if (PushService.instance.conversationOnScreen == _conversationOnScreen) {
+      PushService.instance.conversationOnScreen = null;
+    }
     _scrollController.removeListener(_onScroll);
     _chat?.removeListener(_onChatChanged);
     _chat?.dispose(); // unsubscribes Realtime
@@ -109,6 +117,31 @@ class _ChatScreenState extends State<ChatScreen> with WidgetsBindingObserver {
       c.init();
     }
     if (mounted) setState(() {});
+    if (_chat != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _openFromPush());
+    }
+  }
+
+  /// The Care Team conversation open on this screen (PushService skips its
+  /// in-app notice: the message shows up here).
+  String? _conversationOnScreen() {
+    final chat = _chat;
+    if (!mounted || _tab != 0 || chat == null || chat.showingList) return null;
+    return chat.conversationId;
+  }
+
+  /// A tapped push notification: the Care Team tab, that conversation.
+  void _openFromPush() {
+    final pending = PushService.instance.conversationToOpen;
+    final id = pending.value;
+    final chat = _chat;
+    if (!mounted || id == null || chat == null) return;
+    pending.value = null;
+    setState(() {
+      _tab = 0;
+      _resetThreadUi();
+    });
+    chat.openFromNotification(id);
   }
 
   void _onAuthChanged() => _bind();

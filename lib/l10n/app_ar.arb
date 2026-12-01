@@ -335,5 +335,6 @@
   "chatConversationFailed": "تعذّر تحديث المحادثة. يُرجى المحاولة مرة أخرى.",
   "chatConversationDeleted": "تم حذف هذه المحادثة.",
   "chatDeleteTooLate": "لا يمكن حذف الرسائل إلا خلال 5 دقائق.",
-  "chatEditLimit": "يمكن تعديل الرسالة 10 مرات كحد أقصى."
+  "chatEditLimit": "يمكن تعديل الرسالة 10 مرات كحد أقصى.",
+  "pushNewTeamMessage": "رسالة جديدة من فريق البحث"
 }

@@ -1158,4 +1158,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chatEditLimit => 'A message can be edited up to 10 times.';
+
+  @override
+  String get pushNewTeamMessage => 'New message from the research team';
 }

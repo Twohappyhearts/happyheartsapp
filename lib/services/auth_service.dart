@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import './app_language.dart';
+import './push_service.dart';
 import './supabase_service.dart';
 import './tracking_service.dart';
 
@@ -185,6 +186,8 @@ class AuthService extends ChangeNotifier {
     try {
       await TrackingService.instance.flush().timeout(const Duration(seconds: 3));
     } catch (_) {}
+    // This phone stops getting the account's push notifications.
+    await PushService.instance.signOut();
     try {
       await _client.auth.signOut();
     } finally {

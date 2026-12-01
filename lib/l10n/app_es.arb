@@ -335,5 +335,6 @@
   "chatConversationFailed": "No se pudo actualizar la conversación. Intente de nuevo.",
   "chatConversationDeleted": "Esta conversación fue eliminada.",
   "chatDeleteTooLate": "Los mensajes solo se pueden eliminar durante 5 minutos.",
-  "chatEditLimit": "Un mensaje se puede editar hasta 10 veces."
+  "chatEditLimit": "Un mensaje se puede editar hasta 10 veces.",
+  "pushNewTeamMessage": "Nuevo mensaje del equipo de investigación"
 }

@@ -1540,5 +1540,9 @@
   "chatEditLimit": "A message can be edited up to 10 times.",
   "@chatEditLimit": {
     "description": ""
+  },
+  "pushNewTeamMessage": "New message from the research team",
+  "@pushNewTeamMessage": {
+    "description": "In-app notice when a research team message arrives while the app is open"
   }
 }
