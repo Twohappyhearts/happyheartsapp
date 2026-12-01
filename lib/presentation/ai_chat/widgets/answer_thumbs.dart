@@ -19,8 +19,9 @@ import '../ai_rating_strings.dart';
 ///     keeps the 👎 only. With a 👎, "Tell us more" (small grey text, like
 ///     the time) before the thumbs opens it again. Tapping 👎 again clears
 ///     it.
-///   - "Thanks for your feedback" after a 👍 or a Submit, for 3 s, in the
-///     place of "Tell us more"; not when the sheet is only closed.
+///   - "Thanks for your feedback" for 3 s, in the place of "Tell us more":
+///     with the 👍 itself (taken back if it does not save), or after a
+///     Submit; not when the sheet is only closed.
 ///   - Changes go out one after another, in tap order. A change that fails
 ///     goes back to what is saved and says it could not save.
 ///   - The line keeps one height whatever it shows, so the chat never jumps.
@@ -148,14 +149,9 @@ class _AnswerThumbsState extends State<AnswerThumbs> {
   }
 
   /// Sends [change]; when it fails, shows what is saved again and says so.
-  Future<void> _save(Map<String, Object?> change, {bool thank = false}) async {
+  Future<void> _save(Map<String, Object?> change) async {
     final ok = await _send(change);
-    if (!mounted) return;
-    if (!ok) {
-      _showFailure();
-    } else if (thank) {
-      _showThanks();
-    }
+    if (!ok && mounted) _showFailure();
   }
 
   void _tapUp() {
@@ -166,7 +162,10 @@ class _AnswerThumbsState extends State<AnswerThumbs> {
       _reasons = const [];
       if (!clear) _comment = ''; // the server clears it with 👍
     });
-    unawaited(_save({'thumb': _thumb}, thank: !clear));
+    // Thanks together with the filled thumb; a failed save takes both back
+    // and shows the error instead.
+    if (!clear) _showThanks();
+    unawaited(_save({'thumb': _thumb}));
   }
 
   void _tapDown() {

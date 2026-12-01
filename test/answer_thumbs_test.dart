@@ -1,5 +1,7 @@
 // 👍 / 👎 under an AI answer (AnswerThumbs) against a fake ratings API that
 // follows the server's rules (/api/agent/ratings).
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -30,11 +32,15 @@ class _FakeServer {
   final List<Map<String, Object?>> changes = [];
   bool fail = false;
 
+  /// While set, requests wait for it (a slow connection).
+  Completer<void>? gate;
+
   Future<AgentAnswerRating?> apply(
     String messageId,
     Map<String, Object?> change,
   ) async {
     changes.add(Map.of(change));
+    if (gate != null) await gate!.future;
     if (fail) throw const AgentApiException('offline');
     final s = saved;
     var thumb = s?.thumb;
@@ -173,6 +179,40 @@ void main() {
     expect(server.changes.last, {'thumb': null});
     expect(find.byIcon(Icons.thumb_up_outlined), findsOneWidget);
     expect(server.saved, isNull);
+  });
+
+  testWidgets('the thanks shows with the filled 👍, before the save comes '
+      'back; a failed save takes both back', (tester) async {
+    final server = _FakeServer()..gate = Completer<void>();
+    await tester.pumpWidget(_Harness(server));
+
+    await _tap(tester, find.byTooltip(_en.helpful));
+    expect(server.changes, [
+      {'thumb': 'up'},
+    ]);
+    expect(server.saved, isNull, reason: 'still on its way');
+    expect(find.byIcon(Icons.thumb_up), findsOneWidget);
+    expect(find.text(_en.thanks), findsOneWidget);
+    server.gate!.complete();
+    await tester.pumpAndSettle();
+    expect(server.saved?.thumb, 'up');
+    expect(find.text(_en.thanks), findsOneWidget);
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pumpAndSettle();
+
+    // Clear it, then a 👍 that does not save.
+    await _tap(tester, find.byTooltip(_en.helpful));
+    server
+      ..fail = true
+      ..gate = Completer<void>();
+    await _tap(tester, find.byTooltip(_en.helpful));
+    expect(find.byIcon(Icons.thumb_up), findsOneWidget);
+    expect(find.text(_en.thanks), findsOneWidget);
+    server.gate!.complete();
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.thumb_up), findsNothing);
+    expect(find.text(_en.thanks), findsNothing);
+    expect(find.text(_en.saveError), findsOneWidget);
   });
 
   testWidgets('👎 saves right away and asks why; "Other" opens a text box; '
