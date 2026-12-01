@@ -173,26 +173,42 @@ class AppLocalizationsAr extends AppLocalizations {
   String get createSubtitle => 'ابدأ رحلة التثقيف الصحي اليوم';
 
   @override
-  String get fieldFullName => 'الاسم الكامل';
+  String get fieldFullName => 'الاسم';
 
   @override
-  String get fieldFullNameHint => 'أدخل اسمك الكامل';
+  String get fieldFullNameHint => 'أدخل اسمك';
+
+  @override
+  String get fieldNameHelper => 'يظهر لفريق الدراسة.';
 
   @override
   String get validationNameRequired => 'يُرجى إدخال اسمك';
 
   @override
-  String get fieldUsername => 'اسم المستخدم';
+  String get fieldUsername => 'معرّف المشارك';
 
   @override
-  String get fieldUsernameHint => 'اسم المستخدم الذي أعطاك إياه فريق الدراسة';
+  String get fieldUsernameHint => 'معرّف المشارك الذي أعطاك إياه فريق الدراسة';
 
   @override
   String get fieldUsernameHelper =>
-      'استخدم اسم المستخدم الذي أعطاك إياه فريق الدراسة. فهو يربط استبياناتك بحسابك.';
+      'استخدم معرّف المشارك الذي أعطاك إياه فريق الدراسة. فهو يربط استبياناتك بحسابك.';
 
   @override
-  String get validationUsernameRequired => 'يُرجى إدخال اسم المستخدم';
+  String get fieldParticipantIdHelper =>
+      'أعطاك إياه فريق الدراسة. وهو يربط استبياناتك بحسابك.';
+
+  @override
+  String get fieldParticipantIdWarning =>
+      'لا تغيّر معرّف المشارك إلا إذا طلب منك فريق البحث ذلك. لا تغيّره من تلقاء نفسك.';
+
+  @override
+  String profileParticipantId(String id) {
+    return 'معرّف المشارك: $id';
+  }
+
+  @override
+  String get validationUsernameRequired => 'يُرجى إدخال معرّف المشارك';
 
   @override
   String get validationUsernameFormat =>
@@ -253,11 +269,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authErrorUsernameRejected =>
-      'اسم المستخدم هذا مستخدم بالفعل أو غير مسموح به. يُرجى اختيار اسم آخر.';
+      'معرّف المشارك هذا مستخدم بالفعل أو غير مسموح به. يُرجى اختيار معرّف آخر.';
 
   @override
   String get authErrorUsernameTaken =>
-      'اسم المستخدم هذا مستخدم بالفعل. استخدم اسم المستخدم الذي أعطاك إياه فريق الدراسة، أو تواصل مع فريق الرعاية إذا كان مسجّلًا من قبل.';
+      'معرّف المشارك هذا مستخدم بالفعل. استخدم معرّف المشارك الذي أعطاك إياه فريق الدراسة، أو تواصل مع فريق الرعاية إذا كان مسجّلًا من قبل.';
 
   @override
   String get authErrorDisabled =>
@@ -570,17 +586,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kahootMarked => 'عمل رائع! تم وضع علامة على الاختبار كمنتهٍ.';
 
   @override
-  String get kahootCopied => 'تم نسخ اسم المستخدم.';
+  String get kahootCopied => 'تم نسخ معرّف المشارك.';
 
   @override
-  String get kahootCopyTooltip => 'نسخ اسم المستخدم';
+  String get kahootCopyTooltip => 'نسخ معرّف المشارك';
 
   @override
-  String get kahootUsernameLabel => 'اسم المستخدم الخاص بك في Kahoot';
+  String get kahootUsernameLabel => 'معرّف المشارك الخاص بك';
 
   @override
   String get kahootUsernameHint =>
-      'استخدم اسم المستخدم هذا عندما تطلب لعبة Kahoot اسمًا مستعارًا';
+      'أدخل معرّف المشارك عندما تطلب لعبة Kahoot اسمًا مستعارًا';
 
   @override
   String get kahootIntro => 'اختبر ما تعلّمته من خلال لعبة Kahoot! تفاعلية';
@@ -842,7 +858,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get assessUsernameError =>
-      'تعذّر تحميل اسم المستخدم. يُرجى المحاولة مرة أخرى.';
+      'تعذّر تحميل معرّف المشارك. يُرجى المحاولة مرة أخرى.';
 
   @override
   String assessLastCompleted(String date) {
@@ -1041,7 +1057,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get profileErrorSaveUsername =>
-      'تعذّر حفظ اسم المستخدم. تحقّق من اتصالك وحاول مرة أخرى.';
+      'تعذّر حفظ معرّف المشارك. تحقّق من اتصالك وحاول مرة أخرى.';
 
   @override
   String get contentErrorLessons =>

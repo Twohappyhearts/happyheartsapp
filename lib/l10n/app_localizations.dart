@@ -400,14 +400,20 @@ abstract class AppLocalizations {
   ///
   ///
   /// In en, this message translates to:
-  /// **'Full name'**
+  /// **'Name'**
   String get fieldFullName;
 
   ///
   ///
   /// In en, this message translates to:
-  /// **'Enter your full name'**
+  /// **'Enter your name'**
   String get fieldFullNameHint;
+
+  /// Under the name field in Edit profile
+  ///
+  /// In en, this message translates to:
+  /// **'Shown to your study team.'**
+  String get fieldNameHelper;
 
   ///
   ///
@@ -418,25 +424,43 @@ abstract class AppLocalizations {
   ///
   ///
   /// In en, this message translates to:
-  /// **'Username'**
+  /// **'Participant ID'**
   String get fieldUsername;
 
   ///
   ///
   /// In en, this message translates to:
-  /// **'The username your study team gave you'**
+  /// **'The Participant ID your study team gave you'**
   String get fieldUsernameHint;
 
   ///
   ///
   /// In en, this message translates to:
-  /// **'Use the username your study team gave you. It links your surveys to your account.'**
+  /// **'Use the Participant ID your study team gave you. It links your surveys to your account.'**
   String get fieldUsernameHelper;
+
+  /// Under the Participant ID (research ID, the username column) field in Edit profile
+  ///
+  /// In en, this message translates to:
+  /// **'Given by your study team. It links your surveys to your account.'**
+  String get fieldParticipantIdHelper;
+
+  /// Red warning always shown under the Participant ID field in Edit profile (decision 0008)
+  ///
+  /// In en, this message translates to:
+  /// **'Only change your Participant ID if the research team asks you to. Do not change it on your own.'**
+  String get fieldParticipantIdWarning;
+
+  /// Under the name on the Profile page and in the side menu
+  ///
+  /// In en, this message translates to:
+  /// **'Participant ID: {id}'**
+  String profileParticipantId(String id);
 
   ///
   ///
   /// In en, this message translates to:
-  /// **'Please enter your username'**
+  /// **'Please enter your Participant ID'**
   String get validationUsernameRequired;
 
   ///
@@ -544,13 +568,13 @@ abstract class AppLocalizations {
   ///
   ///
   /// In en, this message translates to:
-  /// **'That username is already taken or not allowed. Please choose another.'**
+  /// **'That Participant ID is already taken or not allowed. Please choose another.'**
   String get authErrorUsernameRejected;
 
   ///
   ///
   /// In en, this message translates to:
-  /// **'That username is already taken. Use the username your study team gave you, or contact the care team if it is already registered.'**
+  /// **'That Participant ID is already taken. Use the Participant ID your study team gave you, or contact the care team if it is already registered.'**
   String get authErrorUsernameTaken;
 
   ///
@@ -1108,25 +1132,25 @@ abstract class AppLocalizations {
   ///
   ///
   /// In en, this message translates to:
-  /// **'Username copied.'**
+  /// **'Participant ID copied.'**
   String get kahootCopied;
 
   ///
   ///
   /// In en, this message translates to:
-  /// **'Copy username'**
+  /// **'Copy Participant ID'**
   String get kahootCopyTooltip;
 
   ///
   ///
   /// In en, this message translates to:
-  /// **'Your Kahoot username'**
+  /// **'Your Participant ID'**
   String get kahootUsernameLabel;
 
   ///
   ///
   /// In en, this message translates to:
-  /// **'Use this username when the Kahoot game asks for a nickname'**
+  /// **'Enter your Participant ID when the Kahoot game asks for a nickname'**
   String get kahootUsernameHint;
 
   ///
@@ -1594,7 +1618,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In en, this message translates to:
-  /// **'Could not load your username. Please try again.'**
+  /// **'Could not load your Participant ID. Please try again.'**
   String get assessUsernameError;
 
   ///
@@ -1936,7 +1960,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In en, this message translates to:
-  /// **'Could not save your username. Check your connection and try again.'**
+  /// **'Could not save your Participant ID. Check your connection and try again.'**
   String get profileErrorSaveUsername;
 
   ///

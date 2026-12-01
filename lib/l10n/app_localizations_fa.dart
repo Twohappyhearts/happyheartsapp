@@ -174,26 +174,44 @@ class AppLocalizationsFa extends AppLocalizations {
   String get createSubtitle => 'از امروز آموزش سلامت را شروع کنید';
 
   @override
-  String get fieldFullName => 'نام و نام خانوادگی';
+  String get fieldFullName => 'نام';
 
   @override
-  String get fieldFullNameHint => 'نام کامل خود را وارد کنید';
+  String get fieldFullNameHint => 'نام خود را وارد کنید';
+
+  @override
+  String get fieldNameHelper => 'به تیم پژوهش نشان داده می‌شود.';
 
   @override
   String get validationNameRequired => 'لطفاً نام خود را وارد کنید';
 
   @override
-  String get fieldUsername => 'نام کاربری';
+  String get fieldUsername => 'شناسه شرکت‌کننده';
 
   @override
-  String get fieldUsernameHint => 'نام کاربری‌ای که تیم پژوهش به شما داده است';
+  String get fieldUsernameHint =>
+      'شناسه شرکت‌کننده‌ای که تیم پژوهش به شما داده است';
 
   @override
   String get fieldUsernameHelper =>
-      'از نام کاربری‌ای که تیم پژوهش به شما داده استفاده کنید. این نام پرسشنامه‌های شما را به حسابتان وصل می‌کند.';
+      'از شناسه شرکت‌کننده‌ای که تیم پژوهش به شما داده استفاده کنید. این شناسه پرسشنامه‌های شما را به حسابتان وصل می‌کند.';
 
   @override
-  String get validationUsernameRequired => 'لطفاً نام کاربری را وارد کنید';
+  String get fieldParticipantIdHelper =>
+      'تیم پژوهش آن را به شما داده است. این شناسه پرسشنامه‌های شما را به حسابتان وصل می‌کند.';
+
+  @override
+  String get fieldParticipantIdWarning =>
+      'فقط وقتی تیم پژوهش از شما خواست، شناسه شرکت‌کننده را تغییر دهید. خودتان آن را تغییر ندهید.';
+
+  @override
+  String profileParticipantId(String id) {
+    return 'شناسه شرکت‌کننده: $id';
+  }
+
+  @override
+  String get validationUsernameRequired =>
+      'لطفاً شناسه شرکت‌کننده را وارد کنید';
 
   @override
   String get validationUsernameFormat =>
@@ -252,11 +270,11 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get authErrorUsernameRejected =>
-      'این نام کاربری قبلاً استفاده شده یا مجاز نیست. لطفاً نام دیگری انتخاب کنید.';
+      'این شناسه شرکت‌کننده قبلاً استفاده شده یا مجاز نیست. لطفاً شناسه دیگری انتخاب کنید.';
 
   @override
   String get authErrorUsernameTaken =>
-      'این نام کاربری قبلاً استفاده شده است. از نام کاربری‌ای که تیم پژوهش به شما داده استفاده کنید، یا اگر قبلاً ثبت شده با تیم مراقبت تماس بگیرید.';
+      'این شناسه شرکت‌کننده قبلاً استفاده شده است. از شناسه شرکت‌کننده‌ای که تیم پژوهش به شما داده استفاده کنید، یا اگر قبلاً ثبت شده با تیم مراقبت تماس بگیرید.';
 
   @override
   String get authErrorDisabled =>
@@ -571,17 +589,17 @@ class AppLocalizationsFa extends AppLocalizations {
   String get kahootMarked => 'آفرین! آزمونک به‌عنوان تمام‌شده علامت خورد.';
 
   @override
-  String get kahootCopied => 'نام کاربری کپی شد.';
+  String get kahootCopied => 'شناسه شرکت‌کننده کپی شد.';
 
   @override
-  String get kahootCopyTooltip => 'کپی نام کاربری';
+  String get kahootCopyTooltip => 'کپی شناسه شرکت‌کننده';
 
   @override
-  String get kahootUsernameLabel => 'نام کاربری شما در Kahoot';
+  String get kahootUsernameLabel => 'شناسه شرکت‌کننده شما';
 
   @override
   String get kahootUsernameHint =>
-      'وقتی بازی Kahoot نام مستعار خواست، این نام کاربری را وارد کنید';
+      'وقتی بازی Kahoot نام مستعار خواست، شناسه شرکت‌کننده خود را وارد کنید';
 
   @override
   String get kahootIntro =>
@@ -846,7 +864,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get assessUsernameError =>
-      'نام کاربری شما بارگیری نشد. لطفاً دوباره تلاش کنید.';
+      'شناسه شرکت‌کننده شما بارگیری نشد. لطفاً دوباره تلاش کنید.';
 
   @override
   String assessLastCompleted(String date) {
@@ -1046,7 +1064,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get profileErrorSaveUsername =>
-      'نام کاربری شما ذخیره نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.';
+      'شناسه شرکت‌کننده شما ذخیره نشد. اتصال اینترنت را بررسی کنید و دوباره تلاش کنید.';
 
   @override
   String get contentErrorLessons =>

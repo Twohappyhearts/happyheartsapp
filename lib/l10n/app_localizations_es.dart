@@ -175,27 +175,43 @@ class AppLocalizationsEs extends AppLocalizations {
   String get createSubtitle => 'Comience hoy a aprender sobre su salud';
 
   @override
-  String get fieldFullName => 'Nombre completo';
+  String get fieldFullName => 'Nombre';
 
   @override
-  String get fieldFullNameHint => 'Escriba su nombre completo';
+  String get fieldFullNameHint => 'Escriba su nombre';
+
+  @override
+  String get fieldNameHelper => 'Lo verá el equipo del estudio.';
 
   @override
   String get validationNameRequired => 'Escriba su nombre';
 
   @override
-  String get fieldUsername => 'Nombre de usuario';
+  String get fieldUsername => 'ID de participante';
 
   @override
   String get fieldUsernameHint =>
-      'El nombre de usuario que le dio el equipo del estudio';
+      'El ID de participante que le dio el equipo del estudio';
 
   @override
   String get fieldUsernameHelper =>
-      'Use el nombre de usuario que le dio el equipo del estudio. Conecta sus encuestas con su cuenta.';
+      'Use el ID de participante que le dio el equipo del estudio. Conecta sus encuestas con su cuenta.';
 
   @override
-  String get validationUsernameRequired => 'Escriba su nombre de usuario';
+  String get fieldParticipantIdHelper =>
+      'Se lo dio el equipo del estudio. Conecta sus encuestas con su cuenta.';
+
+  @override
+  String get fieldParticipantIdWarning =>
+      'Cambie su ID de participante solo si el equipo de investigación se lo pide. No lo cambie por su cuenta.';
+
+  @override
+  String profileParticipantId(String id) {
+    return 'ID de participante: $id';
+  }
+
+  @override
+  String get validationUsernameRequired => 'Escriba su ID de participante';
 
   @override
   String get validationUsernameFormat =>
@@ -256,11 +272,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get authErrorUsernameRejected =>
-      'Ese nombre de usuario ya está en uso o no está permitido. Elija otro.';
+      'Ese ID de participante ya está en uso o no está permitido. Elija otro.';
 
   @override
   String get authErrorUsernameTaken =>
-      'Ese nombre de usuario ya está en uso. Use el nombre de usuario que le dio el equipo del estudio o comuníquese con el equipo de atención si ya está registrado.';
+      'Ese ID de participante ya está en uso. Use el ID de participante que le dio el equipo del estudio o comuníquese con el equipo de atención si ya está registrado.';
 
   @override
   String get authErrorDisabled =>
@@ -579,17 +595,17 @@ class AppLocalizationsEs extends AppLocalizations {
       '¡Buen trabajo! Cuestionario marcado como terminado.';
 
   @override
-  String get kahootCopied => 'Nombre de usuario copiado.';
+  String get kahootCopied => 'ID de participante copiado.';
 
   @override
-  String get kahootCopyTooltip => 'Copiar nombre de usuario';
+  String get kahootCopyTooltip => 'Copiar ID de participante';
 
   @override
-  String get kahootUsernameLabel => 'Su nombre de usuario de Kahoot';
+  String get kahootUsernameLabel => 'Su ID de participante';
 
   @override
   String get kahootUsernameHint =>
-      'Use este nombre de usuario cuando el juego de Kahoot le pida un apodo';
+      'Escriba su ID de participante cuando el juego de Kahoot le pida un apodo';
 
   @override
   String get kahootIntro =>
@@ -860,7 +876,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get assessUsernameError =>
-      'No se pudo cargar su nombre de usuario. Inténtelo de nuevo.';
+      'No se pudo cargar su ID de participante. Inténtelo de nuevo.';
 
   @override
   String assessLastCompleted(String date) {
@@ -1060,7 +1076,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get profileErrorSaveUsername =>
-      'No se pudo guardar su nombre de usuario. Revise su conexión e inténtelo de nuevo.';
+      'No se pudo guardar su ID de participante. Revise su conexión e inténtelo de nuevo.';
 
   @override
   String get contentErrorLessons =>

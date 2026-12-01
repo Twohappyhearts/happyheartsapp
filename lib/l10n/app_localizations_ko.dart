@@ -178,20 +178,35 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fieldFullNameHint => '이름을 입력하세요';
 
   @override
+  String get fieldNameHelper => '연구팀에 표시됩니다.';
+
+  @override
   String get validationNameRequired => '이름을 입력해 주세요';
 
   @override
-  String get fieldUsername => '사용자 이름';
+  String get fieldUsername => '참여자 ID';
 
   @override
-  String get fieldUsernameHint => '연구팀에서 받은 사용자 이름';
+  String get fieldUsernameHint => '연구팀에서 받은 참여자 ID';
 
   @override
   String get fieldUsernameHelper =>
-      '연구팀에서 받은 사용자 이름을 사용하세요. 설문과 계정을 연결하는 데 쓰입니다.';
+      '연구팀에서 받은 참여자 ID를 사용하세요. 설문과 계정을 연결하는 데 쓰입니다.';
 
   @override
-  String get validationUsernameRequired => '사용자 이름을 입력해 주세요';
+  String get fieldParticipantIdHelper => '연구팀에서 받은 ID입니다. 설문과 계정을 연결하는 데 쓰입니다.';
+
+  @override
+  String get fieldParticipantIdWarning =>
+      '연구팀이 요청할 때만 참여자 ID를 변경하세요. 임의로 변경하지 마세요.';
+
+  @override
+  String profileParticipantId(String id) {
+    return '참여자 ID: $id';
+  }
+
+  @override
+  String get validationUsernameRequired => '참여자 ID를 입력해 주세요';
 
   @override
   String get validationUsernameFormat => '영문자 또는 숫자 3~20자 (공백·기호 제외)';
@@ -248,11 +263,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get authErrorUsernameRejected =>
-      '이미 사용 중이거나 사용할 수 없는 사용자 이름입니다. 다른 이름을 선택해 주세요.';
+      '이미 사용 중이거나 사용할 수 없는 참여자 ID입니다. 다른 ID를 선택해 주세요.';
 
   @override
   String get authErrorUsernameTaken =>
-      '이미 사용 중인 사용자 이름입니다. 연구팀에서 받은 사용자 이름을 사용하시고, 이미 등록되어 있다면 케어팀에 문의해 주세요.';
+      '이미 사용 중인 참여자 ID입니다. 연구팀에서 받은 참여자 ID를 사용하시고, 이미 등록되어 있다면 케어팀에 문의해 주세요.';
 
   @override
   String get authErrorDisabled => '이 계정은 사용 중지되었습니다. 케어팀에 문의해 주세요.';
@@ -554,16 +569,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get kahootMarked => '잘하셨어요! 퀴즈를 완료로 표시했습니다.';
 
   @override
-  String get kahootCopied => '사용자 이름을 복사했습니다.';
+  String get kahootCopied => '참여자 ID를 복사했습니다.';
 
   @override
-  String get kahootCopyTooltip => '사용자 이름 복사';
+  String get kahootCopyTooltip => '참여자 ID 복사';
 
   @override
-  String get kahootUsernameLabel => '나의 Kahoot 사용자 이름';
+  String get kahootUsernameLabel => '나의 참여자 ID';
 
   @override
-  String get kahootUsernameHint => 'Kahoot 게임에서 닉네임을 물으면 이 사용자 이름을 입력하세요';
+  String get kahootUsernameHint => 'Kahoot 게임에서 닉네임을 물으면 참여자 ID를 입력하세요';
 
   @override
   String get kahootIntro => 'Kahoot! 게임으로 배운 내용을 확인해 보세요';
@@ -811,7 +826,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get assessEmptyResources => '지금은 자료가 없습니다. 케어팀이 여기에 추가할 예정입니다.';
 
   @override
-  String get assessUsernameError => '사용자 이름을 불러올 수 없습니다. 다시 시도해 주세요.';
+  String get assessUsernameError => '참여자 ID를 불러올 수 없습니다. 다시 시도해 주세요.';
 
   @override
   String assessLastCompleted(String date) {
@@ -1001,7 +1016,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get profileErrorSaveUsername =>
-      '사용자 이름을 저장할 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+      '참여자 ID를 저장할 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
 
   @override
   String get contentErrorLessons => '강의를 불러올 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';

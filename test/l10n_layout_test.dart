@@ -24,6 +24,7 @@ import 'package:happyhearts/presentation/progress_screen/progress_screen.dart';
 import 'package:happyhearts/presentation/sign_in_create_account_screen/sign_in_create_account_screen.dart';
 import 'package:happyhearts/services/app_language.dart';
 import 'package:happyhearts/services/content_service.dart';
+import 'package:happyhearts/theme/app_theme.dart';
 
 const _maxTextScale = 1.4;
 
@@ -244,6 +245,42 @@ void main() {
 
         await _pump(tester, locale, const ProgressScreen());
         _expectNoException(tester);
+      });
+
+      // Name and phone first; the Participant ID last, set apart, with its
+      // red warning always shown (decision 0008).
+      testWidgets('edit profile dialog', (tester) async {
+        final l10n = lookupAppLocalizations(locale);
+        await _pump(
+          tester,
+          locale,
+          Scaffold(
+            body: editProfileDialogForTest(
+              name: 'Maria Lopez',
+              username: 'maria2026',
+              phone: '(949) 555-0100',
+            ),
+          ),
+        );
+        _expectNoException(tester);
+        expect(find.text(l10n.fieldNameHelper), findsOneWidget);
+        expect(find.text(l10n.fieldParticipantIdHelper), findsOneWidget);
+        final warning = find.text(l10n.fieldParticipantIdWarning);
+        expect(warning, findsOneWidget);
+        expect(tester.widget<Text>(warning).style?.color, AppTheme.errorColor);
+        double top(String label) => tester.getTopLeft(find.text(label)).dy;
+        expect(top(l10n.fieldFullName), lessThan(top(l10n.fieldPhone)));
+        expect(top(l10n.fieldPhone), lessThan(top(l10n.fieldUsername)));
+
+        // Accounts without a research ID: no Participant ID, no warning.
+        await _pump(
+          tester,
+          locale,
+          Scaffold(body: editProfileDialogForTest(name: 'Staff')),
+        );
+        _expectNoException(tester);
+        expect(find.text(l10n.fieldUsername), findsNothing);
+        expect(find.text(l10n.fieldParticipantIdWarning), findsNothing);
       });
     });
   }
