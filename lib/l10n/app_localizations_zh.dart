@@ -259,7 +259,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authErrorCredentials => '电子邮箱或密码不正确。';
 
   @override
-  String get authErrorUsernameRejected => '这个参与者编号已被使用或不允许使用，请换一个。';
+  String get authErrorUsernameRejected => '这个参与者编号已被使用或不允许使用，请向研究团队确认。';
 
   @override
   String get authErrorUsernameTaken =>
@@ -1367,7 +1367,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get authErrorCredentials => '電子郵件或密碼不正確。';
 
   @override
-  String get authErrorUsernameRejected => '這個參與者編號已被使用或不允許使用，請換一個。';
+  String get authErrorUsernameRejected => '這個參與者編號已被使用或不允許使用，請向研究團隊確認。';
 
   @override
   String get authErrorUsernameTaken =>

@@ -269,7 +269,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get authErrorUsernameRejected =>
-      'معرّف المشارك هذا مستخدم بالفعل أو غير مسموح به. يُرجى اختيار معرّف آخر.';
+      'معرّف المشارك هذا مستخدم بالفعل أو غير مسموح به. يُرجى التحقق منه مع فريق الدراسة.';
 
   @override
   String get authErrorUsernameTaken =>

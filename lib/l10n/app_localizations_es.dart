@@ -272,7 +272,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get authErrorUsernameRejected =>
-      'Ese ID de participante ya está en uso o no está permitido. Elija otro.';
+      'Ese ID de participante ya está en uso o no está permitido. Confírmelo con el equipo del estudio.';
 
   @override
   String get authErrorUsernameTaken =>

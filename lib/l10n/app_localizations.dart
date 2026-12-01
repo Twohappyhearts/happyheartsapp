@@ -568,7 +568,7 @@ abstract class AppLocalizations {
   ///
   ///
   /// In en, this message translates to:
-  /// **'That Participant ID is already taken or not allowed. Please choose another.'**
+  /// **'That Participant ID is already taken or not allowed. Please check it with your study team.'**
   String get authErrorUsernameRejected;
 
   ///

@@ -77,7 +77,7 @@
   "createAgree": "Tôi đồng ý với {terms} và {privacy}",
   "createAgreeRequired": "Vui lòng đồng ý với Điều khoản sử dụng và Chính sách quyền riêng tư",
   "authErrorCredentials": "Email hoặc mật khẩu không đúng.",
-  "authErrorUsernameRejected": "Mã người tham gia này đã có người dùng hoặc không hợp lệ. Vui lòng chọn mã khác.",
+  "authErrorUsernameRejected": "Mã người tham gia này đã có người dùng hoặc không hợp lệ. Vui lòng kiểm tra lại với nhóm nghiên cứu.",
   "authErrorUsernameTaken": "Mã người tham gia này đã có người dùng. Hãy dùng mã người tham gia mà nhóm nghiên cứu đã cấp, hoặc liên hệ nhóm chăm sóc nếu mã đã được đăng ký.",
   "authErrorDisabled": "Tài khoản này đã bị vô hiệu hóa. Vui lòng liên hệ nhóm chăm sóc của bạn.",
   "authErrorEmailNotConfirmed": "Vui lòng xác nhận email trước khi đăng nhập.",

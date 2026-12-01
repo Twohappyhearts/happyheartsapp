@@ -77,7 +77,7 @@
   "createAgree": "Acepto los {terms} y la {privacy}",
   "createAgreeRequired": "Acepte los Términos de uso y la Política de privacidad",
   "authErrorCredentials": "Correo electrónico o contraseña incorrectos.",
-  "authErrorUsernameRejected": "Ese ID de participante ya está en uso o no está permitido. Elija otro.",
+  "authErrorUsernameRejected": "Ese ID de participante ya está en uso o no está permitido. Confírmelo con el equipo del estudio.",
   "authErrorUsernameTaken": "Ese ID de participante ya está en uso. Use el ID de participante que le dio el equipo del estudio o comuníquese con el equipo de atención si ya está registrado.",
   "authErrorDisabled": "Esta cuenta está desactivada. Comuníquese con su equipo de atención.",
   "authErrorEmailNotConfirmed": "Confirme su correo electrónico antes de iniciar sesión.",

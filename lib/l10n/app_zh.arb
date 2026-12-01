@@ -77,7 +77,7 @@
   "createAgree": "我同意{terms}和{privacy}",
   "createAgreeRequired": "请同意使用条款和隐私政策",
   "authErrorCredentials": "电子邮箱或密码不正确。",
-  "authErrorUsernameRejected": "这个参与者编号已被使用或不允许使用，请换一个。",
+  "authErrorUsernameRejected": "这个参与者编号已被使用或不允许使用，请向研究团队确认。",
   "authErrorUsernameTaken": "这个参与者编号已被使用。请使用研究团队给您的参与者编号；如果它已经注册，请联系护理团队。",
   "authErrorDisabled": "这个账户已停用，请联系您的护理团队。",
   "authErrorEmailNotConfirmed": "登录前请先验证您的电子邮箱。",

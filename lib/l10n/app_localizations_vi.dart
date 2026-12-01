@@ -271,7 +271,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authErrorUsernameRejected =>
-      'Mã người tham gia này đã có người dùng hoặc không hợp lệ. Vui lòng chọn mã khác.';
+      'Mã người tham gia này đã có người dùng hoặc không hợp lệ. Vui lòng kiểm tra lại với nhóm nghiên cứu.';
 
   @override
   String get authErrorUsernameTaken =>

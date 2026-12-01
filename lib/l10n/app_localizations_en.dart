@@ -268,7 +268,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authErrorUsernameRejected =>
-      'That Participant ID is already taken or not allowed. Please choose another.';
+      'That Participant ID is already taken or not allowed. Please check it with your study team.';
 
   @override
   String get authErrorUsernameTaken =>

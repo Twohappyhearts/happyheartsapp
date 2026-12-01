@@ -369,7 +369,7 @@
   "@authErrorCredentials": {
     "description": ""
   },
-  "authErrorUsernameRejected": "That Participant ID is already taken or not allowed. Please choose another.",
+  "authErrorUsernameRejected": "That Participant ID is already taken or not allowed. Please check it with your study team.",
   "@authErrorUsernameRejected": {
     "description": ""
   },

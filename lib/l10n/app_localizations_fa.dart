@@ -270,7 +270,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get authErrorUsernameRejected =>
-      'این شناسه شرکت‌کننده قبلاً استفاده شده یا مجاز نیست. لطفاً شناسه دیگری انتخاب کنید.';
+      'این شناسه شرکت‌کننده قبلاً استفاده شده یا مجاز نیست. لطفاً آن را با تیم پژوهش بررسی کنید.';
 
   @override
   String get authErrorUsernameTaken =>

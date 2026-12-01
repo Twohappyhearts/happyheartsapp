@@ -263,7 +263,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get authErrorUsernameRejected =>
-      '이미 사용 중이거나 사용할 수 없는 참여자 ID입니다. 다른 ID를 선택해 주세요.';
+      '이미 사용 중이거나 사용할 수 없는 참여자 ID입니다. 연구팀에 확인해 주세요.';
 
   @override
   String get authErrorUsernameTaken =>
