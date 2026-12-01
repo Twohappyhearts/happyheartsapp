@@ -6,6 +6,7 @@ import 'package:google_fonts/google_fonts.dart';
 
 import '../../../services/agent_messages.dart';
 import '../../../theme/app_theme.dart';
+import '../../../widgets/chat/chat_widgets.dart';
 import '../ai_rating_strings.dart';
 
 /// The line under a complete AI answer: [leading] (the time) at the start,
@@ -15,8 +16,9 @@ import '../ai_rating_strings.dart';
 ///   - 👍 is saved right away; tapping it again clears it.
 ///   - 👎 is saved right away and opens "What was wrong?": reasons (several
 ///     can be picked) and, with "Other", a text box. Submit saves them; Skip
-///     keeps the 👎 only. With a 👎, "Tell us more" before the thumbs opens
-///     it again. Tapping 👎 again clears it.
+///     keeps the 👎 only. With a 👎, "Tell us more" (small grey text, like
+///     the time) before the thumbs opens it again. Tapping 👎 again clears
+///     it.
 ///   - "Thanks for your feedback" after a 👍 or a Submit, for 3 s, in the
 ///     place of "Tell us more"; not when the sheet is only closed.
 ///   - Changes go out one after another, in tap order. A change that fails
@@ -262,7 +264,10 @@ class _AnswerThumbsState extends State<AnswerThumbs> {
     final down = _thumb == _down;
 
     // Before the thumbs: an error, the thanks, "Tell us more" (with a 👎),
-    // or nothing, one at a time in the same place.
+    // or nothing, one at a time in the same place. "Tell us more" and the
+    // thanks look like the time on the same line (small grey text); an
+    // error is red.
+    final meta = chatMetaTextStyle();
     final String kind;
     final Widget note;
     if (_failed || _thanked) {
@@ -274,7 +279,7 @@ class _AnswerThumbsState extends State<AnswerThumbs> {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.end,
-          style: _failed ? small.copyWith(color: AppTheme.errorColor) : small,
+          style: _failed ? small.copyWith(color: AppTheme.errorColor) : meta,
         ),
       );
     } else if (down) {
@@ -282,20 +287,18 @@ class _AnswerThumbsState extends State<AnswerThumbs> {
       note = TextButton(
         onPressed: _openSheet,
         style: TextButton.styleFrom(
-          foregroundColor: AppTheme.primary,
+          foregroundColor: AppTheme.textLight,
           minimumSize: const Size(0, AnswerThumbs.tapSize),
           padding: const EdgeInsets.symmetric(horizontal: 6),
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          visualDensity: VisualDensity.compact,
+          // Standard, not compact: compact takes 8 off the 40-high tap area.
+          visualDensity: VisualDensity.standard,
         ),
         child: Text(
           t.tellUsMore,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
-          style: small.copyWith(
-            color: AppTheme.primary,
-            fontWeight: FontWeight.w600,
-          ),
+          style: meta,
         ),
       );
     } else {

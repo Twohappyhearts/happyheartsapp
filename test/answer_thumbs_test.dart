@@ -14,6 +14,8 @@ import 'package:happyhearts/presentation/ai_chat/widgets/answer_thumbs.dart';
 import 'package:happyhearts/services/agent_api.dart';
 import 'package:happyhearts/services/agent_messages.dart';
 import 'package:happyhearts/services/app_language.dart';
+import 'package:happyhearts/widgets/chat/chat_widgets.dart';
+import 'package:happyhearts/theme/app_theme.dart';
 
 const _id = '2f1c9a7e-6b1d-4c1e-9a55-0d2b7c1e8f00';
 final _en = AiRatingStrings.of('en');
@@ -156,6 +158,10 @@ void main() {
     ]);
     expect(find.byIcon(Icons.thumb_up), findsOneWidget);
     expect(find.text(_en.thanks), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.text(_en.thanks)).style?.color,
+      chatMetaTextStyle().color,
+    );
     expect(find.text(_en.sheetTitle), findsNothing);
 
     // The thanks goes away by itself.
@@ -227,6 +233,25 @@ void main() {
     // Only closed, nothing submitted: no thanks.
     expect(find.text(_en.thanks), findsNothing);
     expect(find.text(_en.tellUsMore), findsOneWidget);
+    // "Tell us more" looks like the time on its line: small grey text, no
+    // underline, not bold; still a 40-high tap area.
+    final more = tester.widget<Text>(find.text(_en.tellUsMore)).style!;
+    final meta = chatMetaTextStyle();
+    expect(more.fontSize, meta.fontSize);
+    expect(more.color, meta.color);
+    expect(more.decoration, isNot(TextDecoration.underline));
+    expect(more.fontWeight, isNot(FontWeight.w600));
+    expect(
+      tester
+          .getSize(
+            find.ancestor(
+              of: find.text(_en.tellUsMore),
+              matching: find.byType(TextButton),
+            ),
+          )
+          .height,
+      greaterThanOrEqualTo(AnswerThumbs.tapSize),
+    );
 
     // Closed by tapping outside it: no thanks either.
     await _tap(tester, find.text(_en.tellUsMore));
@@ -321,6 +346,10 @@ void main() {
     expect(find.byIcon(Icons.thumb_up_outlined), findsOneWidget);
     expect(find.byIcon(Icons.thumb_up), findsNothing);
     expect(find.text(_en.saveError), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.text(_en.saveError)).style?.color,
+      AppTheme.errorColor,
+    );
     expect(find.text(_en.thanks), findsNothing);
 
     // 👎 does not save either: the sheet stays open with the error after
