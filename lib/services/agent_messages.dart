@@ -382,34 +382,58 @@ class AgentMessageAssembler {
   }
 }
 
-/// The patient's trial rating of one AI answer (table agent_answer_ratings,
-/// API /api/agent/ratings). Each score is saved as soon as it is picked, so
-/// one of them may still be empty.
+/// The patient's rating of one AI answer (table agent_answer_ratings, API
+/// /api/agent/ratings).
+///   - [thumb]: 'up' or 'down' (null = not rated). This is what the app shows
+///     and changes. 👎 can carry [reasons] and a [comment].
+///   - [usability] (1-5) and [safety] (1-3): the trial scores of builds up to
+///     79. They are kept on the server, but an answer that has only them
+///     counts as not rated here.
 class AgentAnswerRating {
-  /// Highest scores: usability 1-5, safety 1 (unsafe) to 3 (safe).
-  static const int topUsability = 5;
-  static const int topSafety = 3;
-  static const int maxComment = 300;
+  /// Why an answer was not good (👎), in the order the app shows them. The
+  /// server accepts only these codes.
+  static const List<String> reasonCodes = [
+    'incorrect',
+    'unhelpful',
+    'unclear',
+    'not_relevant',
+    'unsafe',
+    'other',
+  ];
+
+  static const String up = 'up';
+  static const String down = 'down';
+  static const int maxComment = 500;
 
   final String messageId;
+  final String? thumb;
+  final List<String> reasons;
+  final String comment;
   final int? usability;
   final int? safety;
-  final String comment;
 
   const AgentAnswerRating({
     required this.messageId,
+    this.thumb,
+    this.reasons = const [],
+    this.comment = '',
     this.usability,
     this.safety,
-    this.comment = '',
   });
 
-  factory AgentAnswerRating.fromJson(Map<String, dynamic> j) =>
-      AgentAnswerRating(
-        messageId: j['messageId'].toString(),
-        usability: (j['usability'] as num?)?.toInt(),
-        safety: (j['safety'] as num?)?.toInt(),
-        comment: (j['comment'] as String?) ?? '',
-      );
+  factory AgentAnswerRating.fromJson(Map<String, dynamic> j) {
+    final thumb = j['thumb'];
+    final reasons = (j['reasons'] as List? ?? const []).whereType<String>();
+    return AgentAnswerRating(
+      messageId: j['messageId'].toString(),
+      thumb: thumb == up || thumb == down ? thumb as String : null,
+      // Known codes only, once each, in the app's order.
+      reasons: reasonCodes.where(reasons.contains).toList(),
+      comment: (j['comment'] as String?) ?? '',
+      usability: (j['usability'] as num?)?.toInt(),
+      safety: (j['safety'] as num?)?.toInt(),
+    );
+  }
 }
 
 final RegExp _uuid = RegExp(

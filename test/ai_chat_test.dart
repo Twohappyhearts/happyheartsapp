@@ -154,7 +154,7 @@ void main() {
   });
 
   group('answer ratings', () {
-    test('a rating may have one score only (saved as soon as it is picked)', () {
+    test('an older trial rating has no thumb (shown as not rated)', () {
       final r = AgentAnswerRating.fromJson(
         _j(
           '{"messageId":"2f1c9a7e-6b1d-4c1e-9a55-0d2b7c1e8f00","usability":4,"safety":null,"comment":""}',
@@ -163,6 +163,27 @@ void main() {
       expect(r.usability, 4);
       expect(r.safety, isNull);
       expect(r.comment, '');
+      expect(r.thumb, isNull);
+      expect(r.reasons, isEmpty);
+    });
+
+    test('a 👎 keeps known reasons only, once each, in the app order', () {
+      final r = AgentAnswerRating.fromJson(
+        _j(
+          '{"messageId":"2f1c9a7e-6b1d-4c1e-9a55-0d2b7c1e8f00","thumb":"down",'
+          '"reasons":["other","unclear","bogus","unclear"],"comment":"x",'
+          '"usability":null,"safety":null}',
+        ),
+      );
+      expect(r.thumb, 'down');
+      expect(r.reasons, ['unclear', 'other']);
+      expect(r.comment, 'x');
+      expect(
+        AgentAnswerRating.fromJson(
+          _j('{"messageId":"m","thumb":"sideways"}'),
+        ).thumb,
+        isNull,
+      );
     });
 
     test('only saved answers (server ids) can be rated', () {

@@ -13,11 +13,12 @@ import '../../theme/app_theme.dart';
 import '../../widgets/chat/chat_widgets.dart';
 import 'ai_chat_controller.dart';
 import 'ai_chat_strings.dart';
+import 'ai_rating_strings.dart';
 import 'ai_tool_strings.dart';
 import 'widgets/ai_conversation_list.dart';
 import 'widgets/ai_message_view.dart';
 import 'widgets/ai_notice_dialog.dart';
-import 'widgets/answer_rating_bar.dart';
+import 'widgets/answer_thumbs.dart';
 import 'widgets/message_menu.dart';
 
 /// The AI assistant tab of the Chat screen, in the app's own UI. Same
@@ -585,13 +586,16 @@ class _AiChatViewState extends State<AiChatView> {
                       onOpenLink: _openLink,
                       onOpenDocument: _openDocument,
                     ),
-                    // Trial ratings, as in the web chat: once the answer is
-                    // complete and has the server's id.
+                    // 👍 / 👎 once the answer is complete and has the
+                    // server's id.
                     if (!streaming && isServerMessageId(m.id))
-                      AnswerRatingBar(
+                      AnswerThumbs(
                         key: ValueKey('rating-${m.id}'),
                         messageId: m.id,
                         rating: _c.ratings[m.id],
+                        strings: AiRatingStrings.of(
+                          AppLanguageController.instance.code,
+                        ),
                         onChange: _c.changeRating,
                       ),
                   ],
