@@ -410,10 +410,10 @@ class _ProfileHeaderCard extends StatelessWidget {
                 ),
                 if (p.username != null) ...[
                   const SizedBox(height: 3),
+                  // Wraps instead of cutting the ID off (longer labels,
+                  // large text).
                   Text(
-                    '@${p.username}',
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    context.l10n.profileParticipantId(p.username!),
                     style: const TextStyle(
                       fontSize: 13,
                       color: AppTheme.textMedium,
@@ -844,8 +844,22 @@ class _ActionTile extends StatelessWidget {
 /// phone number ('' = remove it) or null when the field was not changed.
 typedef _ProfileEdit = ({String name, String? username, String? phone});
 
-/// "Edit profile" dialog: display name, the research ID (username) for
-/// patient accounts, and the phone number (optional).
+/// The "Edit profile" dialog on its own (layout tests).
+@visibleForTesting
+Widget editProfileDialogForTest({
+  required String name,
+  String? username,
+  String phone = '',
+}) => _EditProfileDialog(
+  initialName: name,
+  initialUsername: username,
+  initialPhone: phone,
+);
+
+/// "Edit profile" dialog: display name, the phone number (optional) and, last
+/// and set apart, the research ID (the username column, shown to patients as
+/// "Participant ID") for patient accounts, with a red warning to change it
+/// only when the research team asks (decision 0008).
 /// Pops with a [_ProfileEdit], or null when cancelled.
 class _EditProfileDialog extends StatefulWidget {
   final String initialName;
@@ -915,8 +929,12 @@ class _EditProfileDialogState extends State<_EditProfileDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    // Wider than the default (40 at each side) and no character counters,
+    // so the Participant ID's help and warning fit without scrolling on a
+    // small phone with large text.
     return AlertDialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 24),
       title: Text(l10n.profileEditTitle),
       content: SingleChildScrollView(
         child: Column(
@@ -927,31 +945,19 @@ class _EditProfileDialogState extends State<_EditProfileDialog> {
               onTapOutside: (_) =>
                   FocusManager.instance.primaryFocus?.unfocus(),
               controller: _name,
-              autofocus: true,
+              // No autofocus: the keyboard would cover the Participant ID's
+              // help and warning as soon as the dialog opens.
               textCapitalization: TextCapitalization.words,
               textInputAction: TextInputAction.next,
               maxLength: 100,
               decoration: InputDecoration(
                 labelText: l10n.fieldFullName,
+                helperText: l10n.fieldNameHelper,
+                helperMaxLines: 3,
+                counterText: '',
                 errorText: _nameError,
               ),
             ),
-            if (_hasUsername) ...[
-              const SizedBox(height: 8),
-              TextField(
-                onTapOutside: (_) =>
-                    FocusManager.instance.primaryFocus?.unfocus(),
-                controller: _username,
-                autocorrect: false,
-                enableSuggestions: false,
-                textInputAction: TextInputAction.next,
-                maxLength: 20,
-                decoration: InputDecoration(
-                  labelText: l10n.fieldUsername,
-                  errorText: _usernameError,
-                ),
-              ),
-            ],
             const SizedBox(height: 8),
             TextField(
               onTapOutside: (_) =>
@@ -959,14 +965,42 @@ class _EditProfileDialogState extends State<_EditProfileDialog> {
               controller: _phone,
               keyboardType: TextInputType.phone,
               autofillHints: const [AutofillHints.telephoneNumber],
-              textInputAction: TextInputAction.done,
-              onSubmitted: (_) => _save(),
+              textInputAction: _hasUsername
+                  ? TextInputAction.next
+                  : TextInputAction.done,
+              onSubmitted: _hasUsername ? null : (_) => _save(),
               decoration: InputDecoration(
                 labelText: l10n.fieldPhone,
                 hintText: l10n.fieldPhoneHint,
                 errorText: _phoneError,
               ),
             ),
+            // The research ID: last, set apart, with a warning that stays.
+            if (_hasUsername) ...[
+              const SizedBox(height: 12),
+              const Divider(height: 1),
+              const SizedBox(height: 4),
+              TextField(
+                onTapOutside: (_) =>
+                    FocusManager.instance.primaryFocus?.unfocus(),
+                controller: _username,
+                autocorrect: false,
+                enableSuggestions: false,
+                textInputAction: TextInputAction.done,
+                onSubmitted: (_) => _save(),
+                maxLength: 20,
+                decoration: InputDecoration(
+                  labelText: l10n.fieldUsername,
+                  helperText: l10n.fieldParticipantIdHelper,
+                  helperMaxLines: 6,
+                  counterText: '',
+                  errorText: _usernameError,
+                  errorMaxLines: 4,
+                ),
+              ),
+              const SizedBox(height: 4),
+              _ParticipantIdWarning(text: l10n.fieldParticipantIdWarning),
+            ],
           ],
         ),
       ),
@@ -976,6 +1010,42 @@ class _EditProfileDialogState extends State<_EditProfileDialog> {
           child: Text(l10n.cancel),
         ),
         ElevatedButton(onPressed: _save, child: Text(l10n.save)),
+      ],
+    );
+  }
+}
+
+/// The red line under the Participant ID field: change it only when the
+/// research team asks. Always shown, not only on an error.
+class _ParticipantIdWarning extends StatelessWidget {
+  final String text;
+  const _ParticipantIdWarning({required this.text});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Padding(
+          padding: EdgeInsets.only(top: 1),
+          child: Icon(
+            Icons.error_outline_rounded,
+            size: 16,
+            color: AppTheme.errorColor,
+          ),
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            text,
+            style: const TextStyle(
+              fontSize: 12.5,
+              height: 1.35,
+              fontWeight: FontWeight.w500,
+              color: AppTheme.errorColor,
+            ),
+          ),
+        ),
       ],
     );
   }

@@ -230,7 +230,7 @@ class _DrawerHeader extends StatelessWidget {
                     ),
                     if (p?.username?.isNotEmpty ?? false)
                       Text(
-                        '@${p!.username}',
+                        context.l10n.profileParticipantId(p!.username!),
                         style: const TextStyle(fontSize: 12, color: AppTheme.textMedium),
                       ),
                   ],

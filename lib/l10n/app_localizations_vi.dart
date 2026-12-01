@@ -176,27 +176,43 @@ class AppLocalizationsVi extends AppLocalizations {
       'Bắt đầu hành trình học về sức khỏe ngay hôm nay';
 
   @override
-  String get fieldFullName => 'Họ và tên';
+  String get fieldFullName => 'Tên';
 
   @override
-  String get fieldFullNameHint => 'Nhập họ và tên';
+  String get fieldFullNameHint => 'Nhập tên của bạn';
+
+  @override
+  String get fieldNameHelper => 'Nhóm nghiên cứu sẽ thấy tên này.';
 
   @override
   String get validationNameRequired => 'Vui lòng nhập tên';
 
   @override
-  String get fieldUsername => 'Tên người dùng';
+  String get fieldUsername => 'Mã người tham gia';
 
   @override
   String get fieldUsernameHint =>
-      'Tên người dùng mà nhóm nghiên cứu đã cấp cho bạn';
+      'Mã người tham gia mà nhóm nghiên cứu đã cấp cho bạn';
 
   @override
   String get fieldUsernameHelper =>
-      'Hãy dùng tên người dùng mà nhóm nghiên cứu đã cấp. Tên này liên kết các khảo sát với tài khoản của bạn.';
+      'Hãy dùng mã người tham gia mà nhóm nghiên cứu đã cấp. Mã này liên kết các khảo sát với tài khoản của bạn.';
 
   @override
-  String get validationUsernameRequired => 'Vui lòng nhập tên người dùng';
+  String get fieldParticipantIdHelper =>
+      'Do nhóm nghiên cứu cấp. Mã này liên kết các khảo sát với tài khoản của bạn.';
+
+  @override
+  String get fieldParticipantIdWarning =>
+      'Chỉ đổi mã người tham gia khi nhóm nghiên cứu yêu cầu. Không tự ý đổi mã này.';
+
+  @override
+  String profileParticipantId(String id) {
+    return 'Mã người tham gia: $id';
+  }
+
+  @override
+  String get validationUsernameRequired => 'Vui lòng nhập mã người tham gia';
 
   @override
   String get validationUsernameFormat =>
@@ -255,11 +271,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get authErrorUsernameRejected =>
-      'Tên người dùng này đã có người dùng hoặc không hợp lệ. Vui lòng chọn tên khác.';
+      'Mã người tham gia này đã có người dùng hoặc không hợp lệ. Vui lòng kiểm tra lại với nhóm nghiên cứu.';
 
   @override
   String get authErrorUsernameTaken =>
-      'Tên người dùng này đã có người dùng. Hãy dùng tên người dùng mà nhóm nghiên cứu đã cấp, hoặc liên hệ nhóm chăm sóc nếu tên đã được đăng ký.';
+      'Mã người tham gia này đã có người dùng. Hãy dùng mã người tham gia mà nhóm nghiên cứu đã cấp, hoặc liên hệ nhóm chăm sóc nếu mã đã được đăng ký.';
 
   @override
   String get authErrorDisabled =>
@@ -575,17 +591,17 @@ class AppLocalizationsVi extends AppLocalizations {
       'Làm tốt lắm! Đã đánh dấu hoàn thành bài trắc nghiệm.';
 
   @override
-  String get kahootCopied => 'Đã sao chép tên người dùng.';
+  String get kahootCopied => 'Đã sao chép mã người tham gia.';
 
   @override
-  String get kahootCopyTooltip => 'Sao chép tên người dùng';
+  String get kahootCopyTooltip => 'Sao chép mã người tham gia';
 
   @override
-  String get kahootUsernameLabel => 'Tên người dùng Kahoot của bạn';
+  String get kahootUsernameLabel => 'Mã người tham gia của bạn';
 
   @override
   String get kahootUsernameHint =>
-      'Hãy dùng tên này khi trò chơi Kahoot hỏi biệt danh';
+      'Hãy nhập mã người tham gia khi trò chơi Kahoot hỏi biệt danh';
 
   @override
   String get kahootIntro =>
@@ -850,7 +866,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get assessUsernameError =>
-      'Không tải được tên người dùng của bạn. Vui lòng thử lại.';
+      'Không tải được mã người tham gia của bạn. Vui lòng thử lại.';
 
   @override
   String assessLastCompleted(String date) {
@@ -1051,7 +1067,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get profileErrorSaveUsername =>
-      'Không lưu được tên người dùng. Hãy kiểm tra kết nối mạng và thử lại.';
+      'Không lưu được mã người tham gia. Hãy kiểm tra kết nối mạng và thử lại.';
 
   @override
   String get contentErrorLessons =>

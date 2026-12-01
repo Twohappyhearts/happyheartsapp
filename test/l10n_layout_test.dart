@@ -5,6 +5,7 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -24,12 +25,19 @@ import 'package:happyhearts/presentation/progress_screen/progress_screen.dart';
 import 'package:happyhearts/presentation/sign_in_create_account_screen/sign_in_create_account_screen.dart';
 import 'package:happyhearts/services/app_language.dart';
 import 'package:happyhearts/services/content_service.dart';
+import 'package:happyhearts/theme/app_theme.dart';
 
 const _maxTextScale = 1.4;
 
-Future<void> _pump(WidgetTester tester, Locale locale, Widget home) async {
+Future<void> _pump(
+  WidgetTester tester,
+  Locale locale,
+  Widget home, {
   // iPhone SE-sized screen (320 x 568 points).
-  tester.view.physicalSize = const Size(640, 1136);
+  Size screen = const Size(320, 568),
+  double textScale = _maxTextScale,
+}) async {
+  tester.view.physicalSize = screen * 2;
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
@@ -41,7 +49,7 @@ Future<void> _pump(WidgetTester tester, Locale locale, Widget home) async {
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(
           context,
-        ).copyWith(textScaler: const TextScaler.linear(_maxTextScale)),
+        ).copyWith(textScaler: TextScaler.linear(textScale)),
         child: child!,
       ),
       home: home,
@@ -245,6 +253,102 @@ void main() {
         await _pump(tester, locale, const ProgressScreen());
         _expectNoException(tester);
       });
+
+      // Name and phone first; the Participant ID last, set apart, with its
+      // red warning always shown (decision 0008). Opened as the app opens
+      // it: nothing takes the focus (no keyboard), and the Participant ID's
+      // help and warning are in view without scrolling, on the smallest
+      // phone at normal text and on an iPhone SE (375 x 667) at 1.4x text.
+      // (On a 320 x 568 screen at 1.4x the dialog has to scroll.)
+      for (final (screen, scale) in [
+        (const Size(320, 568), 1.0),
+        (const Size(375, 667), _maxTextScale),
+      ]) {
+        testWidgets('edit profile dialog, ${screen.width.toInt()} x '
+            '${screen.height.toInt()} at ${scale}x', (tester) async {
+          final l10n = lookupAppLocalizations(locale);
+          Future<void> open({String? username}) async {
+            await tester.pumpWidget(const SizedBox());
+            await _pump(
+              tester,
+              locale,
+              screen: screen,
+              textScale: scale,
+              Scaffold(
+                body: Builder(
+                  builder: (context) => Center(
+                    child: TextButton(
+                      onPressed: () => showDialog<void>(
+                        context: context,
+                        builder: (_) => editProfileDialogForTest(
+                          name: 'Maria Lopez',
+                          username: username,
+                          phone: '(949) 555-0100',
+                        ),
+                      ),
+                      child: const Text('open'),
+                    ),
+                  ),
+                ),
+              ),
+            );
+            await tester.tap(find.text('open'));
+            await tester.pumpAndSettle();
+          }
+
+          await open(username: 'maria2026');
+          _expectNoException(tester);
+          expect(
+            tester
+                .widgetList<EditableText>(find.byType(EditableText))
+                .any((e) => e.focusNode.hasFocus),
+            isFalse,
+            reason: 'no field takes the focus when the dialog opens',
+          );
+          expect(find.text(l10n.fieldNameHelper), findsOneWidget);
+          final helper = find.text(l10n.fieldParticipantIdHelper);
+          final warning = find.text(l10n.fieldParticipantIdWarning);
+          expect(helper, findsOneWidget);
+          expect(warning, findsOneWidget);
+          expect(
+            tester.widget<Text>(warning).style?.color,
+            AppTheme.errorColor,
+          );
+          double top(String label) => tester.getTopLeft(find.text(label)).dy;
+          expect(top(l10n.fieldFullName), lessThan(top(l10n.fieldPhone)));
+          expect(top(l10n.fieldPhone), lessThan(top(l10n.fieldUsername)));
+
+          final content = find
+              .ancestor(of: warning, matching: find.byType(Scrollable))
+              .first;
+          expect(
+            tester.state<ScrollableState>(content).position.pixels,
+            0,
+            reason: 'opens scrolled to the top',
+          );
+          final view = tester.getRect(content);
+          for (final f in [helper, warning]) {
+            final paragraph = tester.renderObject<RenderParagraph>(
+              find.descendant(of: f, matching: find.byType(RichText)),
+            );
+            expect(paragraph.didExceedMaxLines, isFalse, reason: 'cut off');
+            final r = tester.getRect(f);
+            expect(
+              r.top >= view.top && r.bottom <= view.bottom,
+              isTrue,
+              reason:
+                  '"${tester.widget<Text>(f).data}" at $r is not fully in '
+                  'view ($view) without scrolling',
+            );
+          }
+
+          // Accounts without a research ID: no Participant ID, no warning.
+          await open();
+          _expectNoException(tester);
+          expect(find.text(l10n.fieldUsername), findsNothing);
+          expect(find.text(l10n.fieldParticipantIdWarning), findsNothing);
+        });
+      }
     });
   }
 

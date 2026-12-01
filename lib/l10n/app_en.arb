@@ -244,31 +244,52 @@
   "@createSubtitle": {
     "description": ""
   },
-  "fieldFullName": "Full name",
+  "fieldFullName": "Name",
   "@fieldFullName": {
     "description": ""
   },
-  "fieldFullNameHint": "Enter your full name",
+  "fieldFullNameHint": "Enter your name",
   "@fieldFullNameHint": {
     "description": ""
+  },
+  "fieldNameHelper": "Shown to your study team.",
+  "@fieldNameHelper": {
+    "description": "Under the name field in Edit profile"
   },
   "validationNameRequired": "Please enter your name",
   "@validationNameRequired": {
     "description": ""
   },
-  "fieldUsername": "Username",
+  "fieldUsername": "Participant ID",
   "@fieldUsername": {
     "description": ""
   },
-  "fieldUsernameHint": "The username your study team gave you",
+  "fieldUsernameHint": "The Participant ID your study team gave you",
   "@fieldUsernameHint": {
     "description": ""
   },
-  "fieldUsernameHelper": "Use the username your study team gave you. It links your surveys to your account.",
+  "fieldUsernameHelper": "Use the Participant ID your study team gave you. It links your surveys to your account.",
   "@fieldUsernameHelper": {
     "description": ""
   },
-  "validationUsernameRequired": "Please enter your username",
+  "fieldParticipantIdHelper": "Given by your study team. It links your surveys to your account.",
+  "@fieldParticipantIdHelper": {
+    "description": "Under the Participant ID (research ID, the username column) field in Edit profile"
+  },
+  "fieldParticipantIdWarning": "Only change your Participant ID if the research team asks you to. Do not change it on your own.",
+  "@fieldParticipantIdWarning": {
+    "description": "Red warning always shown under the Participant ID field in Edit profile (decision 0008)"
+  },
+  "profileParticipantId": "Participant ID: {id}",
+  "@profileParticipantId": {
+    "description": "Under the name on the Profile page and in the side menu",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "validationUsernameRequired": "Please enter your Participant ID",
   "@validationUsernameRequired": {
     "description": ""
   },
@@ -348,11 +369,11 @@
   "@authErrorCredentials": {
     "description": ""
   },
-  "authErrorUsernameRejected": "That username is already taken or not allowed. Please choose another.",
+  "authErrorUsernameRejected": "That Participant ID is already taken or not allowed. Please check it with your study team.",
   "@authErrorUsernameRejected": {
     "description": ""
   },
-  "authErrorUsernameTaken": "That username is already taken. Use the username your study team gave you, or contact the care team if it is already registered.",
+  "authErrorUsernameTaken": "That Participant ID is already taken. Use the Participant ID your study team gave you, or contact the care team if it is already registered.",
   "@authErrorUsernameTaken": {
     "description": ""
   },
@@ -772,19 +793,19 @@
   "@kahootMarked": {
     "description": ""
   },
-  "kahootCopied": "Username copied.",
+  "kahootCopied": "Participant ID copied.",
   "@kahootCopied": {
     "description": ""
   },
-  "kahootCopyTooltip": "Copy username",
+  "kahootCopyTooltip": "Copy Participant ID",
   "@kahootCopyTooltip": {
     "description": ""
   },
-  "kahootUsernameLabel": "Your Kahoot username",
+  "kahootUsernameLabel": "Your Participant ID",
   "@kahootUsernameLabel": {
     "description": ""
   },
-  "kahootUsernameHint": "Use this username when the Kahoot game asks for a nickname",
+  "kahootUsernameHint": "Enter your Participant ID when the Kahoot game asks for a nickname",
   "@kahootUsernameHint": {
     "description": ""
   },
@@ -1116,7 +1137,7 @@
   "@assessEmptyResources": {
     "description": ""
   },
-  "assessUsernameError": "Could not load your username. Please try again.",
+  "assessUsernameError": "Could not load your Participant ID. Please try again.",
   "@assessUsernameError": {
     "description": ""
   },
@@ -1387,7 +1408,7 @@
   "@profileEditTitle": {
     "description": ""
   },
-  "profileErrorSaveUsername": "Could not save your username. Check your connection and try again.",
+  "profileErrorSaveUsername": "Could not save your Participant ID. Check your connection and try again.",
   "@profileErrorSaveUsername": {
     "description": ""
   },

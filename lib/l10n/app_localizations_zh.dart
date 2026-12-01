@@ -171,25 +171,39 @@ class AppLocalizationsZh extends AppLocalizations {
   String get createSubtitle => '今天就开始您的健康学习';
 
   @override
-  String get fieldFullName => '姓名';
+  String get fieldFullName => '名字';
 
   @override
-  String get fieldFullNameHint => '输入您的姓名';
+  String get fieldFullNameHint => '输入您的名字';
+
+  @override
+  String get fieldNameHelper => '研究团队会看到这个名字。';
 
   @override
   String get validationNameRequired => '请输入姓名';
 
   @override
-  String get fieldUsername => '用户名';
+  String get fieldUsername => '参与者编号';
 
   @override
-  String get fieldUsernameHint => '研究团队给您的用户名';
+  String get fieldUsernameHint => '研究团队给您的参与者编号';
 
   @override
-  String get fieldUsernameHelper => '请使用研究团队给您的用户名。它会把您的问卷和账户关联起来。';
+  String get fieldUsernameHelper => '请使用研究团队给您的参与者编号。它会把您的问卷和账户关联起来。';
 
   @override
-  String get validationUsernameRequired => '请输入用户名';
+  String get fieldParticipantIdHelper => '由研究团队提供。它会把您的问卷和账户关联起来。';
+
+  @override
+  String get fieldParticipantIdWarning => '只有在研究团队要求时才修改参与者编号。请不要自行修改。';
+
+  @override
+  String profileParticipantId(String id) {
+    return '参与者编号：$id';
+  }
+
+  @override
+  String get validationUsernameRequired => '请输入参与者编号';
 
   @override
   String get validationUsernameFormat => '请使用 3–20 个英文字母或数字（不含空格或符号）';
@@ -245,11 +259,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get authErrorCredentials => '电子邮箱或密码不正确。';
 
   @override
-  String get authErrorUsernameRejected => '这个用户名已被使用或不允许使用，请换一个。';
+  String get authErrorUsernameRejected => '这个参与者编号已被使用或不允许使用，请向研究团队确认。';
 
   @override
   String get authErrorUsernameTaken =>
-      '这个用户名已被使用。请使用研究团队给您的用户名；如果它已经注册，请联系护理团队。';
+      '这个参与者编号已被使用。请使用研究团队给您的参与者编号；如果它已经注册，请联系护理团队。';
 
   @override
   String get authErrorDisabled => '这个账户已停用，请联系您的护理团队。';
@@ -551,16 +565,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kahootMarked => '做得好！已将测验标记为完成。';
 
   @override
-  String get kahootCopied => '已复制用户名。';
+  String get kahootCopied => '已复制参与者编号。';
 
   @override
-  String get kahootCopyTooltip => '复制用户名';
+  String get kahootCopyTooltip => '复制参与者编号';
 
   @override
-  String get kahootUsernameLabel => '您的 Kahoot 用户名';
+  String get kahootUsernameLabel => '您的参与者编号';
 
   @override
-  String get kahootUsernameHint => 'Kahoot 游戏要求输入昵称时，请使用这个用户名';
+  String get kahootUsernameHint => 'Kahoot 游戏要求输入昵称时，请输入您的参与者编号';
 
   @override
   String get kahootIntro => '用互动的 Kahoot! 游戏测试您学到的内容';
@@ -803,7 +817,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get assessEmptyResources => '目前没有资源，护理团队会在这里添加。';
 
   @override
-  String get assessUsernameError => '无法加载您的用户名，请再试一次。';
+  String get assessUsernameError => '无法加载您的参与者编号，请再试一次。';
 
   @override
   String assessLastCompleted(String date) {
@@ -990,7 +1004,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get profileEditTitle => '编辑个人资料';
 
   @override
-  String get profileErrorSaveUsername => '无法保存您的用户名。请检查网络连接后再试一次。';
+  String get profileErrorSaveUsername => '无法保存您的参与者编号。请检查网络连接后再试一次。';
 
   @override
   String get contentErrorLessons => '无法加载课程。请检查网络连接后再试一次。';
@@ -1265,25 +1279,39 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get createSubtitle => '今天就開始您的健康學習';
 
   @override
-  String get fieldFullName => '姓名';
+  String get fieldFullName => '名字';
 
   @override
-  String get fieldFullNameHint => '輸入您的姓名';
+  String get fieldFullNameHint => '輸入您的名字';
+
+  @override
+  String get fieldNameHelper => '研究團隊會看到這個名字。';
 
   @override
   String get validationNameRequired => '請輸入姓名';
 
   @override
-  String get fieldUsername => '使用者名稱';
+  String get fieldUsername => '參與者編號';
 
   @override
-  String get fieldUsernameHint => '研究團隊給您的使用者名稱';
+  String get fieldUsernameHint => '研究團隊給您的參與者編號';
 
   @override
-  String get fieldUsernameHelper => '請使用研究團隊給您的使用者名稱。它會把您的問卷和帳戶連結起來。';
+  String get fieldUsernameHelper => '請使用研究團隊給您的參與者編號。它會把您的問卷和帳戶連結起來。';
 
   @override
-  String get validationUsernameRequired => '請輸入使用者名稱';
+  String get fieldParticipantIdHelper => '由研究團隊提供。它會把您的問卷和帳戶連結起來。';
+
+  @override
+  String get fieldParticipantIdWarning => '只有在研究團隊要求時才修改參與者編號。請不要自行修改。';
+
+  @override
+  String profileParticipantId(String id) {
+    return '參與者編號：$id';
+  }
+
+  @override
+  String get validationUsernameRequired => '請輸入參與者編號';
 
   @override
   String get validationUsernameFormat => '請使用 3–20 個英文字母或數字（不含空格或符號）';
@@ -1339,11 +1367,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get authErrorCredentials => '電子郵件或密碼不正確。';
 
   @override
-  String get authErrorUsernameRejected => '這個使用者名稱已被使用或不允許使用，請換一個。';
+  String get authErrorUsernameRejected => '這個參與者編號已被使用或不允許使用，請向研究團隊確認。';
 
   @override
   String get authErrorUsernameTaken =>
-      '這個使用者名稱已被使用。請使用研究團隊給您的使用者名稱；如果它已經註冊，請聯絡照護團隊。';
+      '這個參與者編號已被使用。請使用研究團隊給您的參與者編號；如果它已經註冊，請聯絡照護團隊。';
 
   @override
   String get authErrorDisabled => '這個帳戶已停用，請聯絡您的照護團隊。';
@@ -1645,16 +1673,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get kahootMarked => '做得好！已將測驗標為完成。';
 
   @override
-  String get kahootCopied => '已複製使用者名稱。';
+  String get kahootCopied => '已複製參與者編號。';
 
   @override
-  String get kahootCopyTooltip => '複製使用者名稱';
+  String get kahootCopyTooltip => '複製參與者編號';
 
   @override
-  String get kahootUsernameLabel => '您的 Kahoot 使用者名稱';
+  String get kahootUsernameLabel => '您的參與者編號';
 
   @override
-  String get kahootUsernameHint => 'Kahoot 遊戲要求輸入暱稱時，請使用這個使用者名稱';
+  String get kahootUsernameHint => 'Kahoot 遊戲要求輸入暱稱時，請輸入您的參與者編號';
 
   @override
   String get kahootIntro => '用互動的 Kahoot! 遊戲測試您學到的內容';
@@ -1897,7 +1925,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get assessEmptyResources => '目前沒有資源，照護團隊會在這裡新增。';
 
   @override
-  String get assessUsernameError => '無法載入您的使用者名稱，請再試一次。';
+  String get assessUsernameError => '無法載入您的參與者編號，請再試一次。';
 
   @override
   String assessLastCompleted(String date) {
@@ -2084,7 +2112,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get profileEditTitle => '編輯個人資料';
 
   @override
-  String get profileErrorSaveUsername => '無法儲存您的使用者名稱。請檢查網路連線後再試一次。';
+  String get profileErrorSaveUsername => '無法儲存您的參與者編號。請檢查網路連線後再試一次。';
 
   @override
   String get contentErrorLessons => '無法載入課程。請檢查網路連線後再試一次。';
